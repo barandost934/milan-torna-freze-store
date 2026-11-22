@@ -524,6 +524,21 @@
                 <div class="flex justify-between"><span class="text-slate-500">İşlem Tipi:</span><span id="summaryPayment" class="font-bold text-slate-900"></span></div>
                 <div class="flex justify-between"><span class="text-slate-500">Sevkiyat Durumu:</span><span class="font-bold text-emerald-600">Stoktan Hazırlanıyor</span></div>
             </div>
+
+            <!-- Sipariş Onaylandıktan Sonra Görünen Örnek USD IBAN Kutusu -->
+            <div id="successUsdBankBox" class="hidden bg-slate-900 text-slate-100 rounded-xl p-3.5 text-left text-xs border border-slate-700 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-orange-400 uppercase tracking-wider text-[11px]">Örnek USD IBAN Bilgisi</span>
+                    <button type="button" onclick="copySuccessIban()" class="bg-slate-800 hover:bg-orange-600 text-white font-mono text-[10px] font-semibold px-2 py-1 rounded-lg border border-slate-600 transition-colors">
+                        IBAN Kopyala
+                    </button>
+                </div>
+                <div class="font-mono text-[11px] text-slate-300 space-y-0.5">
+                    <div>USD IBAN: <strong id="successUsdIban" class="text-emerald-400">TR32 0006 4000 0021 0012 3456 78</strong></div>
+                    <div>SWIFT / BIC: <strong class="text-white">ISBKTRISXXX</strong></div>
+                </div>
+            </div>
+
             <button onclick="closeOrderModal()" class="w-full bg-slate-900 hover:bg-orange-600 text-white font-bold py-3 rounded-xl text-sm transition-colors">Kataloğa Dön</button>
         </div>
     </div>
@@ -940,6 +955,16 @@
             document.getElementById('summaryAmount').textContent = totalAmountText;
             document.getElementById('summaryPayment').textContent = paymentType;
 
+            // USD Havale / EFT seçildiyse onay penceresinde de IBAN kutusunu göster
+            const successBankBox = document.getElementById('successUsdBankBox');
+            if (successBankBox) {
+                if (paymentType === 'USD Proforma Fatura + Döviz Havale/EFT') {
+                    successBankBox.classList.remove('hidden');
+                } else {
+                    successBankBox.classList.add('hidden');
+                }
+            }
+
             const successModal = document.getElementById('orderSuccessModal');
             successModal.classList.remove('hidden');
             successModal.classList.add('flex');
@@ -952,32 +977,18 @@
             modal.classList.remove('flex');
         }
 
-        function openQuoteModal() {
-            const modal = document.getElementById('quoteModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeQuoteModal() {
-            const modal = document.getElementById('quoteModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function submitQuoteForm(e) {
-            e.preventDefault();
-            closeQuoteModal();
-            showToast('Toplu teklif talebiniz satış mühendislerimize iletildi!', 'success');
-            e.target.reset();
-        }
-
-        function handleNewsletter(e) {
-            e.preventDefault();
-            const input = document.getElementById('newsletterEmail');
-            if (input.value) {
-                showToast('Aylık stok bülteni kaydınız tamamlandı.', 'success');
-                input.value = '';
+        function copySuccessIban() {
+            const ibanEl = document.getElementById('successUsdIban');
+            if (!ibanEl) return;
+            const ibanText = ibanEl.textContent.trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ibanText).then(() => {
+                    showToast('Örnek USD IBAN panoya kopyalandı!', 'success');
+                }).catch(() => {
+                    showToast(`USD IBAN: ${ibanText}`, 'info');
+                });
+            } else {
+                showToast(`USD IBAN: ${ibanText}`, 'info');
             }
         }
 
