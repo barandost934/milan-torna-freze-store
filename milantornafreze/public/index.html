@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MİLAN TORNA FREZE PARÇALARI | CNC Kesici Takımlar & Makine Ekipmanları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        steel: { 800: '#1e293b', 900: '#0f172a', 950: '#090d16' },
+                        industrial: { 500: '#f97316', 600: '#ea580c', 700: '#c2410c' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tech-grid-bg {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .card-tech-pattern {
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased selection:bg-orange-600 selection:text-white flex flex-col min-h-screen">
+
+    <div class="bg-slate-950 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+            <div class="flex items-center gap-2 font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                <span>$250.00 ve Üzeri Toptan/Perakende Siparişlerde <strong class="text-orange-400">Ücretsiz Kargo</strong> | USD Bazlı Sabit Fiyat Garantisi</span>
+            </div>
+            <div class="hidden md:flex items-center gap-4 text-xs text-slate-400 font-mono">
+                <span>B2B Kurumsal Tedarik (USD $)</span>
+                <span>•</span>
+                <span>Teknik Destek: 0 (212) 485 60 90</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-white shadow-lg shadow-orange-600/25 border border-orange-400/30 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 2v3m0 14v3M2 12h3m14 0h3m-2.9-7.1-2.1 2.1M7 17l-2.1 2.1m14.2 0L17 17M7 7 4.9 4.9"></path>
+                            <circle cx="12" cy="12" r="7" stroke-dasharray="3 2"></circle>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none">
+                            MİLAN <span class="text-orange-500">TORNA FREZE</span>
+                        </span>
+                        <span class="text-[10px] sm:text-xs font-mono tracking-widest text-slate-400 uppercase mt-1">
+                            PARÇALARI & KESİCİ TAKIMLAR
+                        </span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex flex-1 max-w-lg">
+                    <div class="relative w-full group">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-orange-500 transition-colors">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </div>
+                        <input type="text" id="searchInputDesktop" oninput="handleSearch(this.value)" placeholder="Ürün adı, ISO kodu (CNMG, ER32) veya stok kodu (MLN-...) ara..." class="w-full pl-10 pr-10 py-2.5 bg-slate-800/90 border border-slate-700 focus:border-orange-500 focus:bg-slate-800 text-white rounded-xl text-sm outline-none transition-all placeholder:text-slate-400">
+                        <button id="clearSearchDesktop" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openQuoteModal()" class="hidden lg:flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-orange-400"></i>
+                        <span>Toplu Teklif Al</span>
+                    </button>
+
+                    <button onclick="toggleCart(true)" class="flex items-center gap-2.5 bg-orange-600 hover:bg-orange-500 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-md shadow-orange-600/20 active:scale-95">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Sepet</span>
+                        <span id="cartBadge" class="bg-slate-950 text-orange-400 font-mono text-xs font-bold px-2 py-0.5 rounded-lg min-w-[24px] text-center transition-transform">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </div>
+                    <input type="text" id="searchInputMobile" oninput="handleSearch(this.value)" placeholder="Ürün, ISO kodu veya stok kodu ara..." class="w-full pl-10 pr-9 py-2 bg-slate-800 border border-slate-700 focus:border-orange-500 text-white rounded-xl text-sm outline-none transition-all placeholder:text-slate-400">
+                    <button id="clearSearchMobile" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2.5 no-scrollbar border-t border-slate-800/80" id="categoryTabs"></nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section class="bg-slate-900 border-b border-slate-800 relative overflow-hidden tech-grid-bg">
+            <div class="absolute -top-24 right-10 w-96 h-96 bg-orange-600/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-orange-400 text-xs font-mono font-semibold">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                            <span>ISO 1832 / DIN 69871 STANDARTLARINDA ÜRETİM & TEDARİK</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
+                            Hassas İşleme Teknolojileri & <span class="text-orange-500">Kesici Takım Çözümleri</span>
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                            CNC torna kateterleri, karbür freze parmak uçları, yüksek hassasiyetli takım tutucular ve ölçüm ekipmanlarında <strong class="text-white">MİLAN TORNA FREZE PARÇALARI</strong> güvencesiyle global USD ($) birim fiyat avantajıyla üretiminize hız katın.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                            <a href="#catalogSection" class="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-500 text-white font-bold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-orange-600/25 active:scale-95">
+                                <span>Kataloğu İncele</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="openQuoteModal()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-6 py-3.5 rounded-xl border border-slate-700 transition-all">
+                                <i data-lucide="file-text" class="w-4 h-4 text-orange-400"></i>
+                                <span>Kurumsal Teklif İste</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/90">
+                            <div class="flex items-start gap-2.5">
+                                <div class="p-2 rounded-lg bg-slate-800 text-orange-400 shrink-0 mt-0.5"><i data-lucide="award" class="w-4 h-4"></i></div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-white">ISO Standartları</p>
+                                    <p class="text-[11px] text-slate-400">Sertifikalı karbür & çelik</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <div class="p-2 rounded-lg bg-slate-800 text-orange-400 shrink-0 mt-0.5"><i data-lucide="crosshair" class="w-4 h-4"></i></div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-white">0.005mm Hassasiyet</p>
+                                    <p class="text-[11px] text-slate-400">Mikron düzeyinde tolerans</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <div class="p-2 rounded-lg bg-slate-800 text-orange-400 shrink-0 mt-0.5"><i data-lucide="dollar-sign" class="w-4 h-4"></i></div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-white">USD ($) Katalog</p>
+                                    <p class="text-[11px] text-slate-400">$250+ ücretsiz sevkiyat</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700 rounded-2xl p-6 shadow-2xl relative">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                    <span class="text-xs font-mono text-slate-300 font-semibold">STOK DURUMU: AKTİF (%98)</span>
+                                </div>
+                                <span class="text-xs font-mono text-orange-400 bg-orange-500/10 border border-orange-500/20 px-2.5 py-1 rounded">SERİ: MLN-2026</span>
+                            </div>
+
+                            <div class="bg-slate-900/90 rounded-xl p-5 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
+                                <svg class="w-full h-44 text-slate-200" viewBox="0 0 360 160" fill="none">
+                                    <line x1="20" y1="25" x2="340" y2="25" stroke="#334155" stroke-dasharray="4 4"/>
+                                    <line x1="20" y1="135" x2="340" y2="135" stroke="#334155" stroke-dasharray="4 4"/>
+                                    <line x1="180" y1="10" x2="180" y2="150" stroke="#f97316" stroke-opacity="0.35" stroke-dasharray="6 3"/>
+                                    <path d="M55 55 L125 45 L125 115 L55 105 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                                    <rect x="42" y="68" width="13" height="24" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+                                    <rect x="125" y="38" width="14" height="84" rx="2" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+                                    <rect x="139" y="46" width="8" height="68" fill="#0f172a"/>
+                                    <rect x="147" y="38" width="14" height="84" rx="2" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+                                    <path d="M161 52 L202 58 L202 102 L161 108 Z" fill="#334155" stroke="#f97316" stroke-width="2"/>
+                                    <line x1="175" y1="54" x2="175" y2="106" stroke="#f97316" stroke-width="1.5"/>
+                                    <rect x="202" y="68" width="110" height="24" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+                                    <path d="M235 68 L250 92 M255 68 L270 92 M275 68 L290 92 M295 68 L310 92" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+                                    <text x="58" y="20" fill="#94a3b8" font-family="monospace" font-size="10">BT40-ER32-70</text>
+                                    <text x="225" y="20" fill="#f97316" font-family="monospace" font-size="10">Ø12mm HRC65 TiAlN</text>
+                                    <text x="225" y="148" fill="#94a3b8" font-family="monospace" font-size="10">TOLERANS: h6 / 0.003mm</text>
+                                </svg>
+                            </div>
+
+                            <div class="mt-4 flex items-center justify-between text-xs text-slate-300">
+                                <span>Popüler Set: <strong class="text-white">BT40 + ER32 + Karbür Freze</strong></span>
+                                <button onclick="selectCategory('Takım Tutucular & Pensler'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})" class="text-orange-400 hover:text-orange-300 font-semibold flex items-center gap-1">
+                                    <span>İncele</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 scroll-mt-28">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-6 bg-orange-600 rounded-full"></span>
+                        <h2 id="currentCategoryTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Tüm Ürünler</h2>
+                    </div>
+                    <p id="productCountText" class="text-xs sm:text-sm text-slate-500 mt-1 pl-4">10 teknik ürün listeleniyor</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <label for="sortSelect" class="text-xs sm:text-sm font-semibold text-slate-600">Sıralama:</label>
+                    <div class="relative flex-1 sm:w-60">
+                        <select id="sortSelect" onchange="handleSort(this.value)" class="w-full appearance-none bg-slate-50 border border-slate-300 hover:border-orange-500 text-slate-800 text-sm font-medium rounded-xl px-4 py-2.5 pr-10 outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all cursor-pointer">
+                            <option value="featured">Varsayılan Sıralama</option>
+                            <option value="price-asc">Fiyat: Artan (Düşükten Yükseğe)</option>
+                            <option value="price-desc">Fiyat: Azalan (Yüksekten Düşüğe)</option>
+                            <option value="sku">Stok Koduna Göre (A-Z)</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-500">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></div>
+
+            <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Aradığınız stok kodu veya ürün bulunamadı</h3>
+                <p class="text-slate-500 text-sm max-w-md mx-auto mt-1 mb-6">ISO kodunu (örn. CNMG, ER32, BT40) kontrol edebilir veya tüm kataloğu görmek için filtreleri sıfırlayabilirsiniz.</p>
+                <button onclick="resetFilters()" class="bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors">
+                    Tüm Kataloğu Göster
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-orange-600 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M12 2v3m0 14v3M2 12h3m14 0h3m-2.9-7.1-2.1 2.1M7 17l-2.1 2.1m14.2 0L17 17M7 7 4.9 4.9"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-lg font-extrabold text-white tracking-tight block leading-none">MİLAN <span class="text-orange-500">TORNA FREZE</span></span>
+                            <span class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">PARÇALARI SAN. VE TİC. LTD. ŞTİ.</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Talaşlı imalat sanayisine yönelik CNC torna kateterleri, karbür kesici uçlar, takım tutucular ve hassas ölçüm ekipmanlarında güvenilir tedarik merkezi.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-400 pt-1">
+                        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-orange-500 shrink-0"></i><span>İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul</span></div>
+                        <div class="flex items-center gap-2"><i data-lucide="phone-call" class="w-4 h-4 text-orange-500 shrink-0"></i><span class="font-mono text-slate-200">0 (212) 485 60 90 | 0 (532) 410 85 90</span></div>
+                        <div class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-orange-500 shrink-0"></i><span>Pazartesi - Cumartesi: 08:30 - 18:30</span></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="text-white font-bold text-xs uppercase tracking-wider border-l-2 border-orange-500 pl-2.5">Ürün Grupları</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="selectCategory('Torna Kateter & Elmasları'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-orange-400 transition-colors">Torna Kateter & Elmasları</button></li>
+                        <li><button onclick="selectCategory('Freze Parmak & Tarama'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-orange-400 transition-colors">Freze Parmak & Tarama</button></li>
+                        <li><button onclick="selectCategory('Takım Tutucular & Pensler'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-orange-400 transition-colors">Takım Tutucular & Pensler</button></li>
+                        <li><button onclick="selectCategory('Ölçü Aletleri'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-orange-400 transition-colors">Hassas Ölçü Aletleri</button></li>
+                        <li><button onclick="selectCategory('Yedek Parçalar'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-orange-400 transition-colors">CNC Mengene & Yedek Parçalar</button></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-4">
+                    <h4 class="text-white font-bold text-xs uppercase tracking-wider border-l-2 border-orange-500 pl-2.5">Kurumsal & B2B</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="openQuoteModal()" class="hover:text-orange-400 transition-colors">Toplu Teklif Formu</button></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('ISO 9001:2015 ve Kalite Sertifikalarımız e-posta ile paylaşılmaktadır.', 'info')" class="hover:text-orange-400 transition-colors">Kalite Sertifikaları</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Kurumsal cari hesap başvurusu için teknik ekibimizle iletişime geçin.', 'info')" class="hover:text-orange-400 transition-colors">Cari Hesap Başvurusu</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Aynı gün kargo ve ambar sevkiyatı mevcuttur.', 'info')" class="hover:text-orange-400 transition-colors">Sevkiyat & Teslimat</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="text-white font-bold text-xs uppercase tracking-wider border-l-2 border-orange-500 pl-2.5">Teknik Bülten & Stok Listesi</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Aylık güncel karbür uç stok listesi ve kampanya bülteni için kurumsal e-posta adresinizi kaydedin.</p>
+                    <form onsubmit="handleNewsletter(event)" class="space-y-2.5">
+                        <input type="email" id="newsletterEmail" required placeholder="firma@sirketiniz.com" class="w-full bg-slate-900 border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none transition-colors">
+                        <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors">Stok Listesine Kaydol</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-900 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 MİLAN TORNA FREZE PARÇALARI SAN. VE TİC. LTD. ŞTİ. Tüm hakları saklıdır.</p>
+                <div class="flex items-center gap-3 font-mono">
+                    <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded text-orange-400">PARA BİRİMİ: USD ($)</span>
+                    <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded text-slate-400">E-FATURA</span>
+                    <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded text-slate-400">USD HAVALE / SWIFT</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <div onclick="closeQuickView()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+        <div class="relative bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 z-10 grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-20 w-9 h-9 bg-slate-900/10 hover:bg-slate-900 hover:text-white text-slate-700 rounded-xl flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="md:col-span-5 bg-slate-900 p-6 flex flex-col justify-between relative tech-grid-bg">
+                <div class="flex items-center justify-between">
+                    <span id="modalSku" class="font-mono text-xs font-bold text-orange-400 bg-orange-500/10 border border-orange-500/30 px-2.5 py-1 rounded-lg"></span>
+                    <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Stokta Var
+                    </span>
+                </div>
+                <div id="modalVisualContainer" class="my-6 flex items-center justify-center"></div>
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3 text-xs text-slate-300 space-y-1">
+                    <p class="font-semibold text-white flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-orange-400"></i> MİLAN Teknik Garanti</p>
+                    <p class="text-[11px] text-slate-400">Orijinal sertifikalı ürün. Hatalı ölçü/kod durumunda 14 gün içinde birebir değişim.</p>
+                </div>
+            </div>
+
+            <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                    <div>
+                        <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-orange-600"></span>
+                        <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug mt-1"></h3>
+                    </div>
+
+                    <div class="flex items-baseline gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <div>
+                            <span id="modalPrice" class="text-2xl font-extrabold text-slate-900"></span>
+                            <span class="text-xs text-slate-500 font-medium ml-1">+ %20 KDV</span>
+                        </div>
+                        <span id="modalPriceWithVat" class="text-xs font-mono text-slate-500 ml-auto"></span>
+                    </div>
+
+                    <p id="modalDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <div class="bg-slate-100 px-3.5 py-2 text-xs font-bold text-slate-700 uppercase tracking-wider border-b border-slate-200">Teknik Spesifikasyonlar</div>
+                        <table class="w-full text-xs"><tbody id="modalSpecsTable" class="divide-y divide-slate-200"></tbody></table>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 pt-1">
+                        <div class="sm:col-span-7">
+                            <label id="modalVariantLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Ölçü / Uç Seçimi:</label>
+                            <div id="modalVariants" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        <div class="sm:col-span-5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Sipariş Adedi:</label>
+                            <div class="flex items-center border border-slate-300 rounded-xl overflow-hidden w-32 bg-slate-50">
+                                <button type="button" onclick="changeModalQty(-1)" class="w-10 h-10 flex items-center justify-center text-slate-700 hover:bg-slate-200 font-bold transition-colors">-</button>
+                                <span id="modalQtyValue" class="flex-1 text-center font-mono font-bold text-sm text-slate-900">1</span>
+                                <button type="button" onclick="changeModalQty(1)" class="w-10 h-10 flex items-center justify-center text-slate-700 hover:bg-slate-200 font-bold transition-colors">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button id="modalAddToCartBtn" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-orange-600/20 transition-all active:scale-95">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span>Sepete Ekle</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div id="cartBackdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm transition-opacity opacity-0"></div>
+        <div id="cartPanel" class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
+            <div class="p-5 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-orange-600 flex items-center justify-center text-white"><i data-lucide="shopping-cart" class="w-5 h-5"></i></div>
+                    <div>
+                        <h3 class="text-base font-bold">Sipariş Sepeti</h3>
+                        <p id="cartHeaderCount" class="text-xs text-slate-400 font-mono">0 kalem ürün</p>
+                    </div>
+                </div>
+                <button onclick="toggleCart(false)" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="bg-slate-100 px-5 py-3 border-b border-slate-200">
+                <p id="shippingGoalText" class="text-xs font-medium text-slate-700 mb-1.5"></p>
+                <div class="w-full h-2 bg-slate-300 rounded-full overflow-hidden">
+                    <div id="shippingProgress" class="h-full bg-gradient-to-r from-orange-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5 bg-slate-50/50"></div>
+
+            <div id="cartFooter" class="p-5 bg-white border-t border-slate-200 space-y-4 hidden shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <div class="flex justify-between text-slate-600"><span>Ara Toplam (KDV Hariç)</span><span id="cartSubtotal" class="font-mono font-semibold text-slate-900">$0.00</span></div>
+                    <div class="flex justify-between text-slate-600"><span>KDV (%20)</span><span id="cartTax" class="font-mono font-semibold text-slate-900">$0.00</span></div>
+                    <div class="flex justify-between text-slate-600"><span>Kargo / Sevkiyat</span><span id="cartShipping" class="font-semibold text-emerald-600">Ücretsiz</span></div>
+                    <div class="border-t border-slate-200 pt-2.5 flex justify-between items-center text-base font-extrabold text-slate-900">
+                        <span>Genel Toplam (USD)</span>
+                        <span id="cartTotal" class="text-xl font-mono text-orange-600">$0.00</span>
+                    </div>
+                </div>
+
+                <button onclick="openCheckoutModal()" class="w-full bg-slate-900 hover:bg-orange-600 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95">
+                    <span>Siparişi Tamamla / Proforma Oluştur</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 z-10">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5"><i data-lucide="file-check-2" class="w-5 h-5 text-orange-400"></i><h3 class="font-bold text-base">USD Proforma & Sipariş Bilgileri</h3></div>
+                <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <form onsubmit="submitOrderForm(event)" class="p-6 space-y-4">
+                <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 flex items-center justify-between text-xs">
+                    <span class="text-slate-700 font-medium">Ödenecek Genel Toplam (USD - KDV Dahil):</span>
+                    <span id="checkoutModalTotal" class="font-mono font-extrabold text-base text-orange-700">$0.00</span>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Firma Unvanı / Müşteri Adı Soyadı *</label>
+                    <input type="text" id="custCompany" required placeholder="Örn: Yılmaz Makina Kalıp San. Tic. Ltd. Şti." class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Vergi No / T.C. Kimlik No *</label>
+                        <input type="text" id="custTaxId" required placeholder="10 veya 11 haneli numara" class="w-full font-mono border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Telefon Numarası *</label>
+                        <input type="tel" id="custPhone" required placeholder="0 (5XX) XXX XX XX" class="w-full font-mono border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ödeme / Belge Tercihi</label>
+                    <select id="custPaymentType" class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none bg-white">
+                        <option value="USD Proforma Fatura + Döviz Havale/EFT">USD Proforma Fatura Oluştur (USD Havale / EFT)</option>
+                        <option value="Kurumsal Kredi Kartı (USD)">Kurumsal Kredi Kartı ile Ödeme</option>
+                        <option value="Döviz Cari Hesap Sevkiyatı">Kayıtlı USD Cari Hesap Sevkiyatı</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Teslimat / Sevkiyat Adresi *</label>
+                    <textarea id="custAddress" required rows="2" placeholder="OSB / Sanayi Sitesi, Sokak, No, İlçe / İl" class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2 text-sm outline-none"></textarea>
+                </div>
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="button" onclick="closeCheckoutModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl text-sm transition-colors">Vazgeç</button>
+                    <button type="submit" class="flex-[2] bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 px-5 rounded-xl text-sm shadow-lg shadow-orange-600/20 transition-all">Siparişi Onayla & Takip No Üret</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeOrderModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-2xl max-w-md w-full p-7 text-center shadow-2xl border border-slate-200 z-10 space-y-5">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto"><i data-lucide="check-circle-2" class="w-9 h-9"></i></div>
+            <div class="space-y-1.5">
+                <span id="generatedTrackingCode" class="inline-block font-mono text-xs font-bold text-orange-700 bg-orange-100 border border-orange-200 px-3 py-1 rounded-lg">TAKİP NO: MLN-2026-0000</span>
+                <h3 class="text-xl font-extrabold text-slate-900 pt-1">Sipariş & Proforma Oluşturuldu</h3>
+                <p id="orderSuccessMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 text-left text-xs text-slate-600 space-y-2 border border-slate-200 font-mono">
+                <div class="flex justify-between"><span class="text-slate-500">Firma/Müşteri:</span><span id="summaryCompany" class="font-bold text-slate-900 truncate max-w-[180px]"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Proforma Tutarı:</span><span id="summaryAmount" class="font-bold text-orange-600"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">İşlem Tipi:</span><span id="summaryPayment" class="font-bold text-slate-900"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Sevkiyat Durumu:</span><span class="font-bold text-emerald-600">Stoktan Hazırlanıyor</span></div>
+            </div>
+            <button onclick="closeOrderModal()" class="w-full bg-slate-900 hover:bg-orange-600 text-white font-bold py-3 rounded-xl text-sm transition-colors">Kataloğa Dön</button>
+        </div>
+    </div>
+
+    <div id="quoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeQuoteModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl z-10">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="file-spreadsheet" class="w-5 h-5 text-orange-400"></i><span>Kurumsal Toplu Teklif Talebi</span></h3>
+                <button onclick="closeQuoteModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitQuoteForm(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">Yüksek adetli elmas uç, karbür freze veya özel takım imalat talepleriniz için stok kodlarını yazın; satış mühendislerimiz 2 saat içinde özel iskontolu teklif iletsin.</p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Firma Adı & Yetkili *</label>
+                    <input type="text" required placeholder="Firma adı ve adınız" class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">İletişim Telefonu / E-Posta *</label>
+                    <input type="text" required placeholder="05XX XXX XX XX / satin-alma@firma.com" class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Talep Edilen Ürün / ISO Kodları ve Adetler *</label>
+                    <textarea required rows="3" placeholder="Örn: 50 Adet CNMG 120408, 10 Adet Ø12 Karbür Freze..." class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2 text-sm outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 rounded-xl text-sm transition-colors">Teklif Talebini Gönder</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        function getTechnicalSVG(type, large = false) {
+            const sizeClass = large ? "w-56 h-40" : "w-full h-36";
+            const svgs = {
+                insert: `<svg class="${sizeClass}" viewBox="0 0 220 140" fill="none"><line x1="15" y1="70" x2="205" y2="70" stroke="#475569" stroke-dasharray="4 3"/><line x1="110" y1="15" x2="110" y2="125" stroke="#475569" stroke-dasharray="4 3"/><polygon points="110,24 162,70 110,116 58,70" fill="#d97706" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/><polygon points="110,33 151,70 110,107 69,70" fill="#b45309" stroke="#fde68a" stroke-width="1"/><circle cx="110" cy="70" r="14" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><text x="14" y="20" fill="#94a3b8" font-family="monospace" font-size="10">ISO: CNMG 120408</text><text x="145" y="130" fill="#f97316" font-family="monospace" font-size="10">CVD TiCN+Al2O3</text></svg>`,
+                endmill: `<svg class="${sizeClass}" viewBox="0 0 220 140" fill="none"><line x1="15" y1="70" x2="205" y2="70" stroke="#f97316" stroke-opacity="0.5" stroke-dasharray="5 3"/><rect x="25" y="52" width="75" height="36" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="2"/><rect x="100" y="52" width="95" height="36" rx="2" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/><path d="M105 52 L125 88 M125 52 L145 88 M145 52 L165 88 M165 52 L185 88" stroke="#f97316" stroke-width="3" stroke-linecap="round"/><text x="25" y="36" fill="#94a3b8" font-family="monospace" font-size="10">4 FLUTE • 35° HELİS</text><text x="115" y="112" fill="#f97316" font-family="monospace" font-size="10">HRC65 TiAlN</text></svg>`,
+                holder: `<svg class="${sizeClass}" viewBox="0 0 220 140" fill="none"><line x1="10" y1="70" x2="210" y2="70" stroke="#475569" stroke-dasharray="4 3"/><path d="M35 52 L95 42 L95 98 L35 88 Z" fill="#334155" stroke="#cbd5e1" stroke-width="2"/><rect x="22" y="62" width="13" height="16" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/><rect x="95" y="34" width="12" height="72" fill="#64748b" stroke="#e2e8f0" stroke-width="1.5"/><rect x="112" y="34" width="12" height="72" fill="#64748b" stroke="#e2e8f0" stroke-width="1.5"/><path d="M124 46 L175 52 L175 88 L124 94 Z" fill="#1e293b" stroke="#f97316" stroke-width="2"/><text x="30" y="24" fill="#94a3b8" font-family="monospace" font-size="10">BT40 - ER32</text><text x="125" y="116" fill="#f97316" font-family="monospace" font-size="10">G2.5 25.000 RPM</text></svg>`,
+                collet: `<svg class="${sizeClass}" viewBox="0 0 220 140" fill="none"><path d="M60 35 L160 45 L160 95 L60 105 Z" fill="#334155" stroke="#e2e8f0" stroke-width="2"/><rect x="145" y="42" width="8" height="56" fill="#0f172a" stroke="#f97316" stroke-width="1.5"/><line x1="70" y1="54" x2="145" y2="54" stroke="#94a3b8" stroke-width="2"/><line x1="70" y1="70" x2="145" y2="70" stroke="#f97316" stroke-width="2"/><line x1="70" y1="86" x2="145" y2="86" stroke="#94a3b8" stroke-width="2"/><text x="55" y="22" fill="#94a3b8" font-family="monospace" font-size="10">DIN 6499B • 18 PARÇA</text><text x="65" y="124" fill="#f97316" font-family="monospace" font-size="10">SALGI: ≤ 0.005mm</text></svg>`,
+                facemill: `<svg class="${sizeClass}" viewBox="0 0 220 140" fill="none"><rect x="45" y="45" width="35" height="50" fill="#475569" stroke="#cbd5e1" stroke-width="2"/><rect x="80" y="30" width="85" height="80" rx="4" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/><polygon points="150,32 168,32 168,52 150,48" fill="#f97316" stroke="#fde68a" stroke-width="1.5"/><polygon points="150,60 168,60 168,80 150,80" fill="#f97316" stroke="#fde68a" stroke-width="1.5"/><polygon points="150,92 168,88 168,108 150,108" fill="#f97316" stroke="#fde68a" stroke-width="1.5"/><text x="45" y="20" fill="#94a3b8" font-family="monospace" font-size="10">BAP400R Ø63mm 5Z</text><text x="80" y="128" fill="#f97316" font-family="monospace" font-size="10">+ APMT1604 UÇ SETİ</text></svg>`,
+                caliper: `<svg class="${sizeClass}" viewBox="0 0 220 140" fill="none"><rect x="20" y="56" width="180" height="16" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/><path d="M20 35 L36 35 L36 108 L26 108 L20 88 Z" fill="#64748b" stroke="#e2e8f0" stroke-width="1.5"/><rect x="52" y="44" width="68" height="40" rx="4" fill="#0f172a" stroke="#f97316" stroke-width="2"/><rect x="60" y="52" width="52" height="18" rx="2" fill="#10b981" fill-opacity="0.2" stroke="#10b981"/><text x="64" y="65" fill="#34d399" font-family="monospace" font-size="11" font-weight="bold">12.50</text><path d="M52 84 L64 84 L60 108 L52 108 Z" fill="#64748b" stroke="#e2e8f0" stroke-width="1.5"/><text x="130" y="45" fill="#94a3b8" font-family="monospace" font-size="10">0-150mm IP67</text></svg>`,
+                turningholder: `<svg class="${sizeClass}" viewBox="0 0 220 140" fill="none"><rect x="20" y="55" width="145" height="32" fill="#334155" stroke="#cbd5e1" stroke-width="2"/><path d="M165 55 L192 42 L198 68 L175 87 L165 87 Z" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/><polygon points="184,45 198,53 190,67 176,59" fill="#f97316" stroke="#fde68a" stroke-width="1.5"/><text x="22" y="42" fill="#94a3b8" font-family="monospace" font-size="10">MCLNR 2525 M12</text><text x="22" y="106" fill="#f97316" font-family="monospace" font-size="10">95° YANAŞMA AÇISI</text></svg>`,
+                vise: `<svg class="${sizeClass}" viewBox="0 0 220 140" fill="none"><rect x="25" y="82" width="170" height="24" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="2"/><rect x="30" y="45" width="32" height="37" fill="#475569" stroke="#e2e8f0" stroke-width="2"/><rect x="62" y="48" width="6" height="34" fill="#f97316"/><rect x="112" y="48" width="6" height="34" fill="#f97316"/><rect x="118" y="45" width="36" height="37" fill="#475569" stroke="#e2e8f0" stroke-width="2"/><rect x="154" y="60" width="36" height="12" fill="#94a3b8"/><text x="30" y="28" fill="#94a3b8" font-family="monospace" font-size="10">150mm CNC MENGENE</text><text x="115" y="124" fill="#f97316" font-family="monospace" font-size="10">0.01mm PARALELLİK</text></svg>`
+            };
+            return svgs[type] || svgs.insert;
+        }
+
+        const products = [
+            { id: 1, sku: "MLN-TRN-104", name: "CNMG 120408 Karbür Torna Elması (10'lu Kutu)", category: "Torna Kateter & Elmasları", price: 111.00, badge: "Çok Satan", svgType: "insert", summary: "CVD TiCN+Al2O3 Kaplamalı • Çelik & Paslanmaz (P/M)", description: "Orta ve kaba talaş kaldırma operasyonları için yüksek aşınma direncine sahip çift taraflı 80° eşkenar dörtgen karbür torna ucu. 10 adetlik orijinal kutusunda sevk edilir.", specs: { "ISO Kodu": "CNMG 120408-PM", "Kalite / Kaplama": "MP2525 (CVD TiCN + Al2O3)", "Uygulama Grubu": "Çelik (P) / Paslanmaz (M)", "Paket İçeriği": "10 Adet Karbür Uç" }, variantLabel: "Uç Yarıçapı (Köşe Radüsü)", variants: ["R0.4 (120404)", "R0.8 (120408)", "R1.2 (120412)"] },
+            { id: 2, sku: "MLN-FRZ-208", name: "4 Ağızlı Karbür Parmak Freze HRC65", category: "Freze Parmak & Tarama", price: 144.00, badge: "Yüksek Performans", svgType: "endmill", summary: "HRC65 Sertlik • TiAlN Nano Kaplama • 35° Helis", description: "Sertleştirilmiş takım çelikleri (65 HRC'ye kadar), alaşımlı çelikler ve dökme demirlerin yüksek devirli CNC frezeleme işlemlerinde üstün yüzey kalitesi sağlar.", specs: { "Malzeme": "Mikro Taneli %100 Tungsten Karbür", "Kaplama": "TiAlN (Titanyum Alüminyum Nitrür)", "Kesici Ağız Sayısı": "4 Ağızlı (35° Değişken Helis)", "Şaft Toleransı": "h6 DIN 6535HA" }, variantLabel: "Kesici Çap (Ø)", variants: ["Ø8 mm", "Ø10 mm", "Ø12 mm", "Ø16 mm"] },
+            { id: 3, sku: "MLN-TUT-312", name: "BT40 ER32-70 CNC Takım Tutucu", category: "Takım Tutucular & Pensler", price: 408.00, badge: "G2.5 Balanslı", svgType: "holder", summary: "25.000 RPM Balanslı • DIN 69871 • 20CrMnTi Çelik", description: "Yüksek devirli CNC dik işleme merkezleri için kriyojenik ısıl işlemden geçirilmiş, içten su vermeye uygun hassas taşlanmış BT40 pens tutucu.", specs: { "Konik Standart": "MAS 403 BT40", "Pens Kapasitesi": "ER32 (2mm - 20mm)", "Balans Hassasiyeti": "G2.5 / 25.000 Dev/Dak", "Koniklik Salgısı": "≤ 0.003 mm (AT3)" }, variantLabel: "Boy Seçeneği", variants: ["BT40-ER32-70L", "BT40-ER32-100L"] },
+            { id: 4, sku: "MLN-PNS-345", name: "ER32 Hassas Pens Seti (18 Parça Ahşap Kutulu)", category: "Takım Tutucular & Pensler", price: 870.00, badge: "Komple Set", svgType: "collet", summary: "DIN 6499B • 0.005mm Salgı Hassasiyeti • 3-20mm", description: "3mm'den 20mm'ye kadar 1'er mm aralıklarla 18 adet yüksek elastikiyetli yay çeliğinden üretilmiş ER32 pens takımı. Özel korumalı taşıma kutusu dahildir.", specs: { "Standart": "DIN 6499 Form B", "Ölçü Aralığı": "3, 4, 5, 6 ... 19, 20 mm (18 Adet)", "Salgı Toleransı": "≤ 0.005 mm (AA Sınıfı)", "Malzeme": "65Mn Özel Yay Çeliği (HRC48)" }, variantLabel: "Hassasiyet Sınıfı", variants: ["Standart (0.008mm)", "Ultra Hassas AA (0.005mm)"] },
+            { id: 5, sku: "MLN-FRZ-240", name: "Ø63mm Tarama Kafası + 10 Adet APMT1604 Uç", category: "Freze Parmak & Tarama", price: 672.00, badge: "Avantajlı Paket", svgType: "facemill", summary: "BAP400R 63-22-5T • 90° Dik Kenar & Yüzey Tarama", description: "Yüzey tarama ve 90° omuz frezeleme operasyonları için 5 ağızlı Ø63mm tarama kafası. 1 kutu (10 adet) APMT1604PDER karbür uç ve T15 torx anahtarı ile komple set.", specs: { "Kafa Çapı / Ağız": "Ø63 mm / 5 Ağız (5Z)", "Göbek Delik Çapı": "Ø22 mm (FMB22 Uyumlu)", "Uyumlu Elmas Uç": "APMT 1604 PDER", "Paket İçeriği": "Tarama Kafası + 10 Uç + Anahtar" }, variantLabel: "Kafa Çapı", variants: ["Ø50 mm (4 Ağız)", "Ø63 mm (5 Ağız)", "Ø80 mm (6 Ağız)"] },
+            { id: 6, sku: "MLN-OLC-410", name: "Dijital Kumpas 0-150mm IP67 Su & Yağ Korumalı", category: "Ölçü Aletleri", price: 534.00, badge: "IP67 Korumalı", svgType: "caliper", summary: "0.01mm Çözünürlük • Paslanmaz Çelik • Kalibrasyonlu", description: "Bor yağı, kesme sıvısı ve metal talaşına karşı tam korumalı IP67 sertifikalı endüstriyel dijital kumpas. Geniş LCD ekran ve mm/inch dönüşüm özelliği.", specs: { "Ölçüm Aralığı": "0 - 150 mm (0 - 6 inch)", "Çözünürlük / Hassasiyet": "0.01 mm / ±0.02 mm", "Koruma Sınıfı": "IP67 (Su, Yağ ve Toz Geçirmez)", "Gövde": "Sertleştirilmiş Paslanmaz Çelik" }, variantLabel: "Ölçüm Boyu", variants: ["0-150 mm", "0-200 mm", "0-300 mm"] },
+            { id: 7, sku: "MLN-TRN-152", name: "MCLNR 2525 M12 Dış Çap Torna Katarı", category: "Torna Kateter & Elmasları", price: 252.00, badge: "ISO Standart", svgType: "turningholder", summary: "25x25mm Şaft • 95° Yanaşma • Üstten Baskılı Sistem", description: "CNMG 1204 serisi elmas uçlarla tam uyumlu, ağır talaş şartlarına dayanıklı nikel kaplamalı 25x25mm sağ yönlü dış çap torna kateteri.", specs: { "Kater Kodu": "MCLNR 2525 M12 (Sağ)", "Şaft Kesiti": "25 mm x 25 mm", "Toplam Boy": "150 mm", "Uyumlu Elmas": "CNMG 120404 / 120408 / 120412" }, variantLabel: "Kater Kesiti & Yön", variants: ["20x20 Sağ (MCLNR)", "25x25 Sağ (MCLNR)", "25x25 Sol (MCLNL)"] },
+            { id: 8, sku: "MLN-YDK-501", name: "Hidrolik Hassas Taşlanmış CNC Mengene 150mm", category: "Yedek Parçalar", price: 2940.00, badge: "Stoktan Teslim", svgType: "vise", summary: "0.01mm Paralellik • Sfero Döküm Gövde • HRC58 Çene", description: "CNC dik işleme merkezleri için özel olarak tasarlanmış, aşağı çekme (pull-down) mekanizmalı, parça kalkmasını önleyen yüksek sıkma kuvvetli hidrolik hassas mengene.", specs: { "Çene Genişliği": "150 mm", "Maksimum Açılım": "200 mm", "Paralellik & Diklik": "0.01 mm / 100 mm", "Gövde & Çene": "FCD60 Sfero Döküm / HRC58 Çelik" }, variantLabel: "Çene Genişliği", variants: ["125 mm", "150 mm", "175 mm"] },
+            { id: 9, sku: "MLN-TRN-188", name: "WNMG 080408 Çift Taraflı Karbür Elmas (10 Adet)", category: "Torna Kateter & Elmasları", price: 129.00, badge: "Yeni Seri", svgType: "insert", summary: "6 Kesici Köşe • Ekonomik Talaş Kaldırma • PVD Kaplama", description: "Altı kesici köşesi sayesinde yüksek maliyet avantajı sunan, karbon çeliği ve dökme demir tornalamada kararlı talaş kontrolü sağlayan karbür uç.", specs: { "ISO Kodu": "WNMG 080408-TM", "Kesici Köşe": "6 Köşeli (Çift Taraflı)", "Kaplama": "PVD AlTiN Çok Katmanlı", "Paket İçeriği": "10 Adet Kutu" }, variantLabel: "Uç Yarıçapı", variants: ["R0.4 (080404)", "R0.8 (080408)"] },
+            { id: 10, sku: "MLN-YDK-519", name: "BT40 Çektirme Civatası (Pull Stud) 45° Mazak/Fanuc", category: "Yedek Parçalar", price: 57.00, badge: "Yedek Parça", svgType: "holder", summary: "20CrMnTi Alaşımlı Çelik • İndüksiyon Sertleştirme", description: "CNC tezgah iş mili (spindle) tutma ünitesi için yüksek çekme dayanımlı, hassas taşlanmış BT40 M16 çektirme civatası.", specs: { "Standart": "MAS 403 P40T-1 (45°)", "Diş Ölçüsü": "M16", "Sertlik": "HRC 56-58 (İçten Su Delikli)", "Uyumluluk": "Fanuc, Mitsubishi, Mazak BT40" }, variantLabel: "Açı Tipi", variants: ["45° (P40T-1)", "60° (P40T-2)", "90°"] }
+        ];
+
+        const categories = ["Tümü", "Torna Kateter & Elmasları", "Freze Parmak & Tarama", "Takım Tutucular & Pensler", "Ölçü Aletleri", "Yedek Parçalar"];
+        let activeCategory = "Tümü", searchQuery = "", sortBy = "featured", cart = [];
+        let currentModalProduct = null, selectedModalVariant = "", modalQty = 1;
+
+        const FREE_SHIPPING_THRESHOLD = 250.00, SHIPPING_COST = 15.00, VAT_RATE = 0.20;
+
+        window.onload = function() {
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        };
+
+        function formatPrice(amount) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat;
+                return `<button onclick="selectCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${isActive ? 'bg-orange-600 text-white shadow-sm shadow-orange-600/30' : 'text-slate-300 hover:text-white hover:bg-slate-800'}">${cat}</button>`;
+            }).join('');
+        }
+
+        function selectCategory(category) {
+            activeCategory = category;
+            document.getElementById('currentCategoryTitle').textContent = category === "Tümü" ? "Tüm Teknik Ürünler" : category;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const desktopInput = document.getElementById('searchInputDesktop');
+            const mobileInput = document.getElementById('searchInputMobile');
+            if (desktopInput && desktopInput.value !== val) desktopInput.value = val;
+            if (mobileInput && mobileInput.value !== val) mobileInput.value = val;
+
+            const clearDesktop = document.getElementById('clearSearchDesktop');
+            const clearMobile = document.getElementById('clearSearchMobile');
+            if (searchQuery.length > 0) {
+                clearDesktop.classList.remove('hidden');
+                clearMobile.classList.remove('hidden');
+            } else {
+                clearDesktop.classList.add('hidden');
+                clearMobile.classList.add('hidden');
+            }
+            renderProducts();
+        }
+
+        function clearSearch() { handleSearch(""); }
+        function handleSort(val) { sortBy = val; renderProducts(); }
+
+        function resetFilters() {
+            activeCategory = "Tümü";
+            sortBy = "featured";
+            document.getElementById('sortSelect').value = "featured";
+            document.getElementById('currentCategoryTitle').textContent = "Tüm Teknik Ürünler";
+            clearSearch();
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            let filtered = products.filter(p => {
+                const matchesCategory = activeCategory === "Tümü" || p.category === activeCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.sku.toLowerCase().includes(searchQuery) || p.summary.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (sortBy === "price-asc") filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === "price-desc") filtered.sort((a, b) => b.price - a.price);
+            else if (sortBy === "sku") filtered.sort((a, b) => a.sku.localeCompare(b.sku));
+
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('productCountText').textContent = `${filtered.length} teknik ürün listeleniyor`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const priceWithVat = product.price * (1 + VAT_RATE);
+                return `
+                <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-orange-400 transition-all duration-300 flex flex-col">
+                    <div onclick="openQuickView(${product.id})" class="relative bg-slate-900 p-4 cursor-pointer overflow-hidden border-b border-slate-200">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-mono text-[11px] font-bold text-orange-400 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded">${product.sku}</span>
+                            ${product.badge ? `<span class="bg-orange-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">${product.badge}</span>` : ''}
+                        </div>
+                        <div class="group-hover:scale-105 transition-transform duration-300">${getTechnicalSVG(product.svgType, false)}</div>
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4 card-tech-pattern">
+                        <div class="space-y-2">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-slate-500">${product.category}</span>
+                            <h3 onclick="openQuickView(${product.id})" class="font-bold text-slate-900 text-sm sm:text-base leading-snug group-hover:text-orange-600 transition-colors cursor-pointer line-clamp-2">${product.name}</h3>
+                            <div class="bg-slate-100 border border-slate-200/80 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-slate-700 font-medium">${product.summary}</div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 space-y-3">
+                            <div class="flex items-baseline justify-between">
+                                <div><span class="text-lg font-extrabold font-mono text-slate-900">${formatPrice(product.price)}</span><span class="text-[11px] text-slate-500 font-medium">+ KDV</span></div>
+                                <span class="text-[11px] font-mono text-slate-400">KDV Dahil: ${formatPrice(priceWithVat)}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openQuickView(${product.id})" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors border border-slate-200">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-orange-600"></i><span>Teknik Detay</span>
+                                </button>
+                                <button onclick="quickAddToCart(${product.id})" class="bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i><span>Sepete Ekle</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openQuickView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            currentModalProduct = product;
+            selectedModalVariant = product.variants[0];
+            modalQty = 1;
+
+            document.getElementById('modalSku').textContent = `STOK KODU: ${product.sku}`;
+            document.getElementById('modalCategory').textContent = product.category;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').textContent = formatPrice(product.price);
+            document.getElementById('modalPriceWithVat').textContent = `KDV Dahil: ${formatPrice(product.price * (1 + VAT_RATE))}`;
+            document.getElementById('modalDesc').textContent = product.description;
+            document.getElementById('modalQtyValue').textContent = modalQty;
+            document.getElementById('modalVariantLabel').textContent = `${product.variantLabel}:`;
+            document.getElementById('modalVisualContainer').innerHTML = getTechnicalSVG(product.svgType, true);
+
+            document.getElementById('modalSpecsTable').innerHTML = Object.entries(product.specs).map(([key, val]) => `
+                <tr class="odd:bg-white even:bg-slate-50"><td class="px-3.5 py-2 font-semibold text-slate-600 w-2/5">${key}</td><td class="px-3.5 py-2 font-mono font-semibold text-slate-900">${val}</td></tr>
+            `).join('');
+
+            renderModalVariants();
+            document.getElementById('modalAddToCartBtn').onclick = () => {
+                addToCart(product.id, selectedModalVariant, modalQty);
+                closeQuickView();
+            };
+
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function renderModalVariants() {
+            document.getElementById('modalVariants').innerHTML = currentModalProduct.variants.map(v => `
+                <button type="button" onclick="selectedModalVariant = '${v}'; renderModalVariants();" class="px-3 py-1.5 rounded-xl font-mono text-xs font-bold border transition-all ${selectedModalVariant === v ? 'border-orange-600 bg-orange-600 text-white shadow-sm' : 'border-slate-300 bg-white text-slate-700 hover:border-orange-400'}">${v}</button>
+            `).join('');
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            document.getElementById('modalQtyValue').textContent = modalQty;
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function quickAddToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) addToCart(product.id, product.variants[0], 1);
+        }
+
+        function addToCart(productId, variant, qty = 1) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const itemKey = `${productId}-${variant}`;
+            const existingItem = cart.find(item => item.key === itemKey);
+            if (existingItem) existingItem.quantity += qty;
+            else cart.push({ key: itemKey, productId: product.id, sku: product.sku, name: product.name, price: product.price, svgType: product.svgType, variant, quantity: qty });
+
+            updateCartUI();
+            const badge = document.getElementById('cartBadge');
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+            showToast(`${product.sku} (${variant}) sepete eklendi!`, 'success');
+        }
+
+        function updateQuantity(itemKey, delta) {
+            const idx = cart.findIndex(item => item.key === itemKey);
+            if (idx === -1) return;
+            cart[idx].quantity += delta;
+            if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function removeFromCart(itemKey) {
+            cart = cart.filter(item => item.key !== itemKey);
+            updateCartUI();
+            showToast('Kalem sepetten çıkarıldı.', 'info');
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * VAT_RATE;
+            const subtotalWithTax = subtotal + tax;
+            const isFreeShipping = subtotalWithTax >= FREE_SHIPPING_THRESHOLD || subtotal === 0;
+            const shipping = isFreeShipping ? 0 : SHIPPING_COST;
+            const grandTotal = subtotalWithTax + shipping;
+            return { subtotal, tax, subtotalWithTax, shipping, grandTotal, isFreeShipping };
+        }
+
+        function updateCartUI() {
+            const totalUnits = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const { subtotal, tax, subtotalWithTax, shipping, grandTotal, isFreeShipping } = calculateTotals();
+
+            document.getElementById('cartBadge').textContent = totalUnits;
+            document.getElementById('cartHeaderCount').textContent = `${cart.length} kalem / ${totalUnits} adet ürün`;
+
+            const goalText = document.getElementById('shippingGoalText');
+            const progressBar = document.getElementById('shippingProgress');
+
+            if (subtotal === 0) {
+                goalText.innerHTML = `$250.00 ve üzeri siparişlerde <strong class="text-orange-600">Ücretsiz Kargo!</strong>`;
+                progressBar.style.width = '0%';
+            } else if (isFreeShipping) {
+                goalText.innerHTML = `✓ Tebrikler! Siparişiniz <strong class="text-emerald-600">Ücretsiz Kargo</strong> kapsamındadır.`;
+                progressBar.style.width = '100%';
+            } else {
+                const remaining = FREE_SHIPPING_THRESHOLD - subtotalWithTax;
+                const percent = Math.min(100, (subtotalWithTax / FREE_SHIPPING_THRESHOLD) * 100);
+                goalText.innerHTML = `Ücretsiz kargo için sepetinize <strong class="text-orange-600 font-mono">${formatPrice(remaining)}</strong> daha ekleyin.`;
+                progressBar.style.width = `${percent}%`;
+            }
+
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4"><div class="w-16 h-16 rounded-2xl bg-slate-200/70 text-slate-400 flex items-center justify-center"><i data-lucide="package-open" class="w-8 h-8"></i></div><div><h4 class="font-bold text-slate-900 text-base">Sipariş sepetiniz boş</h4><p class="text-xs text-slate-500 mt-1 max-w-[230px] mx-auto">Katalogdan kesici takım, tutucu veya ölçüm ekipmanı ekleyerek proforma oluşturabilirsiniz.</p></div><button onclick="toggleCart(false)" class="bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors">Kataloğa Göz At</button></div>`;
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex gap-3">
+                        <div class="w-16 h-16 rounded-lg bg-slate-900 p-1.5 flex items-center justify-center shrink-0">${getTechnicalSVG(item.svgType, false)}</div>
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded">${item.sku}</span>
+                                    <button onclick="removeFromCart('${item.key}')" class="text-slate-400 hover:text-rose-600 transition-colors" title="Kaldır"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </div>
+                                <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate mt-1">${item.name}</h4>
+                                <p class="text-[11px] font-mono text-slate-500">Seçim: ${item.variant}</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 mt-1 border-t border-slate-100">
+                                <span class="text-xs sm:text-sm font-extrabold font-mono text-slate-900">${formatPrice(item.price * item.quantity)}</span>
+                                <div class="flex items-center bg-slate-100 rounded-lg border border-slate-200 p-0.5">
+                                    <button onclick="updateQuantity('${item.key}', -1)" class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-white rounded font-bold text-xs">-</button>
+                                    <span class="w-7 text-center font-mono text-xs font-bold text-slate-900">${item.quantity}</span>
+                                    <button onclick="updateQuantity('${item.key}', 1)" class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-white rounded font-bold text-xs">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`).join('');
+
+                document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+                document.getElementById('cartTax').textContent = formatPrice(tax);
+                document.getElementById('cartShipping').textContent = shipping === 0 ? 'Ücretsiz' : formatPrice(shipping);
+                document.getElementById('cartShipping').className = shipping === 0 ? 'font-bold text-emerald-600' : 'font-mono font-semibold text-slate-900';
+                document.getElementById('cartTotal').textContent = formatPrice(grandTotal);
+            }
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer'), backdrop = document.getElementById('cartBackdrop'), panel = document.getElementById('cartPanel');
+            if (open) {
+                drawer.classList.remove('hidden');
+                void drawer.offsetWidth;
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('opacity-0');
+                panel.classList.add('translate-x-full');
+                setTimeout(() => drawer.classList.add('hidden'), 300);
+            }
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+            document.getElementById('checkoutModalTotal').textContent = formatPrice(calculateTotals().grandTotal);
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrderForm(e) {
+            e.preventDefault();
+            const company = document.getElementById('custCompany').value.trim();
+            const paymentType = document.getElementById('custPaymentType').value;
+            const totalAmountText = document.getElementById('checkoutModalTotal').textContent;
+            const randomTracking = `MLN-USD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            closeCheckoutModal();
+            cart = [];
+            updateCartUI();
+
+            document.getElementById('generatedTrackingCode').textContent = `PROFORMA / TAKİP NO: ${randomTracking}`;
+            document.getElementById('orderSuccessMessage').textContent = `Sayın ${company}, ${totalAmountText} tutarındaki USD sipariş ve proforma talebiniz MİLAN TORNA FREZE PARÇALARI sevkiyat birimine iletilmiştir.`;
+            document.getElementById('summaryCompany').textContent = company;
+            document.getElementById('summaryAmount').textContent = totalAmountText;
+            document.getElementById('summaryPayment').textContent = paymentType;
+
+            const successModal = document.getElementById('orderSuccessModal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderSuccessModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitQuoteForm(e) {
+            e.preventDefault();
+            closeQuoteModal();
+            showToast('Toplu teklif talebiniz satış mühendislerimize iletildi!', 'success');
+            e.target.reset();
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const input = document.getElementById('newsletterEmail');
+            if (input.value) {
+                showToast('Aylık stok bülteni kaydınız tamamlandı.', 'success');
+                input.value = '';
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const iconName = type === 'success' ? 'check-circle-2' : 'info';
+            const iconColor = type === 'success' ? 'text-orange-400' : 'text-sky-400';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-2xl border border-slate-700 transform translate-y-4 opacity-0 transition-all duration-300`;
+            toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 ${iconColor} shrink-0"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+            requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
