@@ -130,4 +130,10 @@ app.get('*', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Sunucu ${PORT} portunda çalışıyor.`);
-});
+});if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Sunucu ${PORT} portunda çalışıyor.`);
+  });
+}
+
+module.exports = app;
