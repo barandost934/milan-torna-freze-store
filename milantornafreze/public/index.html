@@ -1560,7 +1560,7 @@
                 submitBtn.textContent = 'iyzico Ödeme Ekranına Bağlanılıyor...';
 
                 try {
-                    const response = await fetch('/api/payment/iyzico/init', {
+                    const response = await fetch('/api/iyzico/initialize', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
