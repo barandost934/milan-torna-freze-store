@@ -23,6 +23,25 @@ function cleanUsdPrice(rawVal) {
   return num.toFixed(2);
 }
 
+function cleanPhone(rawPhone) {
+  const digits = String(rawPhone || '').replace(/\D/g, '');
+  if (digits.startsWith('90') && digits.length >= 12) {
+    return `+${digits.slice(0, 12)}`;
+  }
+  if (digits.startsWith('0') && digits.length >= 11) {
+    return `+9${digits.slice(0, 11)}`;
+  }
+  if (digits.length >= 10) {
+    return `+90${digits.slice(-10)}`;
+  }
+  return '+905324108590';
+}
+
+function cleanIdentityNumber(rawId) {
+  const digits = String(rawId || '').replace(/\D/g, '');
+  return digits.length === 11 ? digits : '11111111111';
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
@@ -38,7 +57,7 @@ module.exports = async (req, res) => {
   const baseUrl = (process.env.IYZICO_BASE_URL || 'https://api.iyzipay.com').trim().replace(/\/+$/, '');
 
   if (!apiKey || !secretKey) {
-    return res.status(500).json({
+    return res.status(400).json({
       status: 'failure',
       errorMessage: 'Vercel Environment Variables üzerinde IYZICO_API_KEY veya IYZICO_SECRET_KEY eksik.'
     });
@@ -61,6 +80,23 @@ module.exports = async (req, res) => {
 
     const customer = parsedBody.customer || {};
     const buyerObj = parsedBody.buyer || {};
+    const fullCompanyName = String(buyerObj.name || customer.company || 'Müşteri').trim() || 'Müşteri';
+    const nameParts = fullCompanyName.split(/\s+/);
+    const firstName = nameParts[0] || 'Müşteri';
+    const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : 'Kurumsal';
+    const addressText =
+      String(
+        buyerObj.registrationAddress ||
+          customer.address ||
+          'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
+      ).trim() || 'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul';
+
+    const clientIpRaw = String(
+      req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '85.105.0.1'
+    )
+      .split(',')[0]
+      .trim();
+    const clientIp = clientIpRaw.includes(':') ? '85.105.0.1' : clientIpRaw;
 
     const requestPayload = {
       locale: 'tr',
@@ -74,54 +110,43 @@ module.exports = async (req, res) => {
       enabledInstallments: [1, 2, 3, 6, 9, 12],
       buyer: {
         id: String(buyerObj.id || 'BY-MTF-001'),
-        name: String(buyerObj.name || customer.company || 'Müşteri'),
-        surname: String(buyerObj.surname || 'Kurumsal'),
-        gsmNumber: String(buyerObj.gsmNumber || customer.phone || '+905324108590'),
-        email: String(buyerObj.email || customer.email || 'siparis@milantornafreze.com'),
-        identityNumber: String(buyerObj.identityNumber || customer.taxId || '11111111111'),
-        lastLoginDate: '2026-11-30 02:20:00',
+        name: firstName,
+        surname: lastName,
+        gsmNumber: cleanPhone(buyerObj.gsmNumber || customer.phone),
+        email: String(buyerObj.email || customer.email || 'siparis@milantornafreze.com').trim(),
+        identityNumber: cleanIdentityNumber(buyerObj.identityNumber || customer.taxId),
+        lastLoginDate: '2026-11-30 02:30:00',
         registrationDate: '2026-11-01 10:00:00',
-        registrationAddress: String(
-          buyerObj.registrationAddress ||
-            customer.address ||
-            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
-        ),
-        ip: String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '85.105.0.1')
-          .split(',')[0]
-          .trim(),
+        registrationAddress: addressText,
+        ip: clientIp,
         city: String(buyerObj.city || 'Istanbul'),
         country: String(buyerObj.country || 'Turkey'),
         zipCode: String(buyerObj.zipCode || '34490')
       },
       shippingAddress: {
-        contactName: String(
-          parsedBody.shippingAddress?.contactName || customer.company || 'MİLAN TORNA FREZE PARÇALARI'
-        ),
+        contactName: fullCompanyName,
         city: String(parsedBody.shippingAddress?.city || 'Istanbul'),
         country: String(parsedBody.shippingAddress?.country || 'Turkey'),
-        address: String(
-          parsedBody.shippingAddress?.address ||
-            customer.address ||
-            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
-        ),
+        address: String(parsedBody.shippingAddress?.address || addressText),
         zipCode: String(parsedBody.shippingAddress?.zipCode || '34490')
       },
       billingAddress: {
-        contactName: String(
-          parsedBody.billingAddress?.contactName || customer.company || 'MİLAN TORNA FREZE PARÇALARI'
-        ),
+        contactName: fullCompanyName,
         city: String(parsedBody.billingAddress?.city || 'Istanbul'),
         country: String(parsedBody.billingAddress?.country || 'Turkey'),
-        address: String(
-          parsedBody.billingAddress?.address ||
-            customer.address ||
-            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
-        ),
+        address: String(parsedBody.billingAddress?.address || addressText),
         zipCode: String(parsedBody.billingAddress?.zipCode || '34490')
       },
       basketItems:
         Array.isArray(parsedBody.basketItems) && parsedBody.basketItems.length > 0
-          ? parsedBody.basketItems
+          ? parsedBody.basketItems.map((item, idx) => ({
+              id: String(item.productId || item.id || `CNC-PARCA-0${idx + 1}`),
+              name: String(item.name || item.variant || 'CNC Torna & Freze Kesici Takım Parçası'),
+              category1: 'Talaşlı İmalat',
+              category2: 'CNC Takım & Parçalar',
+              itemType: 'PHYSICAL',
+              price: amount
+            }))
           : [
               {
                 id: 'CNC-PARCA-01',
@@ -162,9 +187,9 @@ module.exports = async (req, res) => {
       };
     }
 
-    return res.status(response.ok ? 200 : 400).json(jsonData);
+    return res.status(200).json(jsonData);
   } catch (err) {
-    return res.status(500).json({
+    return res.status(200).json({
       status: 'failure',
       errorMessage: err && err.message ? err.message : 'Sunucu fonksiyon hatası.'
     });
