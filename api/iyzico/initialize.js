@@ -14,6 +14,15 @@ function buildAuthorization(apiKey, secretKey, baseUrl, bodyString) {
   return `IYZWSv2 ${Buffer.from(authString).toString('base64')}`;
 }
 
+function cleanUsdPrice(rawVal) {
+  const str = String(rawVal || '100.00').replace(/,/g, '.').replace(/[^0-9.]/g, '');
+  const num = parseFloat(str);
+  if (!Number.isFinite(num) || num <= 0) {
+    return '100.00';
+  }
+  return num.toFixed(2);
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
@@ -31,7 +40,7 @@ module.exports = async (req, res) => {
   if (!apiKey || !secretKey) {
     return res.status(500).json({
       status: 'failure',
-      errorMessage: 'IYZICO_API_KEY veya IYZICO_SECRET_KEY ortam değişkenleri eksik.'
+      errorMessage: 'Vercel Environment Variables üzerinde IYZICO_API_KEY veya IYZICO_SECRET_KEY eksik.'
     });
   }
 
@@ -44,59 +53,68 @@ module.exports = async (req, res) => {
       parsedBody = {};
     }
 
-    const price = String(parsedBody.price || '100.00');
-    const paidPrice = String(parsedBody.paidPrice || price);
+    const amount = cleanUsdPrice(parsedBody.paidPrice || parsedBody.price || '100.00');
     const basketId = String(parsedBody.basketId || `MTF-${Date.now()}`);
     const protocol = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
     const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
     const callbackUrl = parsedBody.callbackUrl || `${protocol}://${host}/api/iyzico/callback`;
 
+    const customer = parsedBody.customer || {};
+    const buyerObj = parsedBody.buyer || {};
+
     const requestPayload = {
       locale: 'tr',
       conversationId: `CONV-${Date.now()}`,
-      price,
-      paidPrice,
+      price: amount,
+      paidPrice: amount,
       currency: 'USD',
       basketId,
       paymentGroup: 'PRODUCT',
       callbackUrl,
       enabledInstallments: [1, 2, 3, 6, 9, 12],
       buyer: {
-        id: String(parsedBody.buyer?.id || 'BY-MTF-001'),
-        name: String(parsedBody.buyer?.name || 'Müşteri'),
-        surname: String(parsedBody.buyer?.surname || 'Kurumsal'),
-        gsmNumber: String(parsedBody.buyer?.gsmNumber || '+905324108590'),
-        email: String(parsedBody.buyer?.email || 'siparis@milantornafreze.com'),
-        identityNumber: String(parsedBody.buyer?.identityNumber || '11111111111'),
-        lastLoginDate: '2026-11-30 01:50:00',
+        id: String(buyerObj.id || 'BY-MTF-001'),
+        name: String(buyerObj.name || customer.company || 'Müşteri'),
+        surname: String(buyerObj.surname || 'Kurumsal'),
+        gsmNumber: String(buyerObj.gsmNumber || customer.phone || '+905324108590'),
+        email: String(buyerObj.email || customer.email || 'siparis@milantornafreze.com'),
+        identityNumber: String(buyerObj.identityNumber || customer.taxId || '11111111111'),
+        lastLoginDate: '2026-11-30 02:20:00',
         registrationDate: '2026-11-01 10:00:00',
         registrationAddress: String(
-          parsedBody.buyer?.registrationAddress ||
+          buyerObj.registrationAddress ||
+            customer.address ||
             'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
         ),
         ip: String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '85.105.0.1')
           .split(',')[0]
           .trim(),
-        city: String(parsedBody.buyer?.city || 'Istanbul'),
-        country: String(parsedBody.buyer?.country || 'Turkey'),
-        zipCode: String(parsedBody.buyer?.zipCode || '34490')
+        city: String(buyerObj.city || 'Istanbul'),
+        country: String(buyerObj.country || 'Turkey'),
+        zipCode: String(buyerObj.zipCode || '34490')
       },
       shippingAddress: {
-        contactName: String(parsedBody.shippingAddress?.contactName || 'MİLAN TORNA FREZE PARÇALARI'),
+        contactName: String(
+          parsedBody.shippingAddress?.contactName || customer.company || 'MİLAN TORNA FREZE PARÇALARI'
+        ),
         city: String(parsedBody.shippingAddress?.city || 'Istanbul'),
         country: String(parsedBody.shippingAddress?.country || 'Turkey'),
         address: String(
           parsedBody.shippingAddress?.address ||
+            customer.address ||
             'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
         ),
         zipCode: String(parsedBody.shippingAddress?.zipCode || '34490')
       },
       billingAddress: {
-        contactName: String(parsedBody.billingAddress?.contactName || 'MİLAN TORNA FREZE PARÇALARI'),
+        contactName: String(
+          parsedBody.billingAddress?.contactName || customer.company || 'MİLAN TORNA FREZE PARÇALARI'
+        ),
         city: String(parsedBody.billingAddress?.city || 'Istanbul'),
         country: String(parsedBody.billingAddress?.country || 'Turkey'),
         address: String(
           parsedBody.billingAddress?.address ||
+            customer.address ||
             'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
         ),
         zipCode: String(parsedBody.billingAddress?.zipCode || '34490')
@@ -111,7 +129,7 @@ module.exports = async (req, res) => {
                 category1: 'Talaşlı İmalat',
                 category2: 'CNC Takım & Parçalar',
                 itemType: 'PHYSICAL',
-                price: paidPrice
+                price: amount
               }
             ]
     };
