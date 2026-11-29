@@ -1,120 +1,133 @@
-require('dotenv').config();
 const express = require('express');
-const helmet = require('helmet');
-const cors = require('cors');
 const path = require('path');
+const Iyzipay = require('iyzipay');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://milantornafreze.com';
-const VAT_RATE = 0.20;
-const FREE_SHIPPING_THRESHOLD = 250.00;
-const SHIPPING_COST = 15.00;
 
-const CATALOG_PRICES_USD = {
-  1: { sku: 'MLN-TRN-104', name: 'CNMG 120408 Karbür Torna Elması (10\'lu Kutu)', price: 111.00 },
-  2: { sku: 'MLN-FRZ-208', name: '4 Ağızlı Karbür Parmak Freze HRC65', price: 144.00 },
-  3: { sku: 'MLN-TUT-312', name: 'BT40 ER32-70 CNC Takım Tutucu', price: 408.00 },
-  4: { sku: 'MLN-PNS-345', name: 'ER32 Hassas Pens Seti (18 Parça Ahşap Kutulu)', price: 870.00 },
-  5: { sku: 'MLN-FRZ-240', name: 'Ø63mm Tarama Kafası + 10 Adet APMT1604 Uç', price: 672.00 },
-  6: { sku: 'MLN-OLC-410', name: 'Dijital Kumpas 0-150mm IP67 Su & Yağ Korumalı', price: 534.00 },
-  7: { sku: 'MLN-TRN-152', name: 'MCLNR 2525 M12 Dış Çap Torna Katarı', price: 252.00 },
-  8: { sku: 'MLN-YDK-501', name: 'Hidrolik Hassas Taşlanmış CNC Mengene 150mm', price: 2940.00 },
-  9: { sku: 'MLN-TRN-188', name: 'WNMG 080408 Çift Taraflı Karbür Elmas (10 Adet)', price: 129.00 },
-  10: { sku: 'MLN-YDK-519', name: 'BT40 Çektirme Civatası (Pull Stud) 45° Mazak/Fanuc', price: 57.00 }
-};
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
 
-app.set('trust proxy', 1);
-app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({
-  origin: process.env.NODE_ENV === 'production' ? ALLOWED_ORIGIN : true,
-  methods: ['GET', 'POST']
-}));
-app.use(express.json({ limit: '100kb' }));
-
-app.use((req, res, next) => {
-  if (process.env.NODE_ENV === 'production' && req.headers['x-forwarded-proto'] !== 'https') {
-    return res.redirect(301, `https://${req.hostname}${req.originalUrl}`);
-  }
-  next();
+const iyzipay = new Iyzipay({
+  apiKey: process.env.IYZICO_API_KEY,
+  secretKey: process.env.IYZICO_SECRET_KEY,
+  uri: process.env.IYZICO_BASE_URL || 'https://api.iyzipay.com'
 });
 
-app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
+app.post('/api/iyzico/initialize', (req, res) => {
+  const {
+    price = '100.00',
+    paidPrice = '100.00',
+    basketId = `MTF-${Date.now()}`,
+    callbackUrl,
+    buyer = {},
+    shippingAddress = {},
+    billingAddress = {},
+    basketItems = []
+  } = req.body || {};
 
-app.get('/api/health', (req, res) => {
-  res.status(200).json({
-    status: 'ok',
-    service: 'milan-torna-freze-backend',
-    currency: 'USD',
-    timestamp: new Date().toISOString()
+  const request = {
+    locale: Iyzipay.LOCALE.TR,
+    conversationId: `CONV-${Date.now()}`,
+    price: String(price),
+    paidPrice: String(paidPrice),
+    currency: Iyzipay.CURRENCY.USD,
+    basketId: String(basketId),
+    paymentGroup: Iyzipay.PAYMENT_GROUP.PRODUCT,
+    callbackUrl:
+      callbackUrl ||
+      `${req.protocol}://${req.get('host')}/api/iyzico/callback`,
+    enabledInstallments: [1, 2, 3, 6, 9, 12],
+    buyer: {
+      id: buyer.id || 'BY-MTF-001',
+      name: buyer.name || 'Müşteri',
+      surname: buyer.surname || 'Kurumsal',
+      gsmNumber: buyer.gsmNumber || '+905324108590',
+      email: buyer.email || 'siparis@milantornafreze.com',
+      identityNumber: buyer.identityNumber || '11111111111',
+      lastLoginDate: '2026-11-30 01:30:00',
+      registrationDate: '2026-11-01 10:00:00',
+      registrationAddress:
+        buyer.registrationAddress ||
+        'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul',
+      ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1',
+      city: buyer.city || 'Istanbul',
+      country: buyer.country || 'Turkey',
+      zipCode: buyer.zipCode || '34490'
+    },
+    shippingAddress: {
+      contactName: shippingAddress.contactName || 'MİLAN TORNA FREZE PARÇALARI',
+      city: shippingAddress.city || 'Istanbul',
+      country: shippingAddress.country || 'Turkey',
+      address:
+        shippingAddress.address ||
+        'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul',
+      zipCode: shippingAddress.zipCode || '34490'
+    },
+    billingAddress: {
+      contactName: billingAddress.contactName || 'MİLAN TORNA FREZE PARÇALARI',
+      city: billingAddress.city || 'Istanbul',
+      country: billingAddress.country || 'Turkey',
+      address:
+        billingAddress.address ||
+        'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul',
+      zipCode: billingAddress.zipCode || '34490'
+    },
+    basketItems:
+      basketItems.length > 0
+        ? basketItems
+        : [
+            {
+              id: 'CNC-PARCA-01',
+              name: 'CNC Torna & Freze Kesici Takım Parçası',
+              category1: 'Talaşlı İmalat',
+              category2: 'CNC Takım & Parçalar',
+              itemType: Iyzipay.BASKET_ITEM_TYPE.PHYSICAL,
+              price: String(paidPrice)
+            }
+          ]
+  };
+
+  iyzipay.checkoutFormInitialize.create(request, (err, result) => {
+    if (err) {
+      return res.status(500).json({
+        status: 'failure',
+        errorMessage: err.message || 'iyzico bağlantı hatası oluştu.'
+      });
+    }
+    return res.status(200).json(result);
   });
 });
 
-app.post('/api/checkout/prepare', (req, res) => {
-  try {
-    const { items, customer } = req.body || {};
-    if (!Array.isArray(items) || items.length === 0) {
-      return res.status(400).json({ error: 'Sepet boş olamaz.' });
-    }
-    if (!customer || !customer.company || !customer.taxId) {
-      return res.status(400).json({ error: 'Firma/Müşteri adı ve Vergi/TC Kimlik No zorunludur.' });
-    }
+app.post('/api/iyzico/callback', (req, res) => {
+  const { token } = req.body || {};
 
-    let subtotal = 0;
-    const verifiedItems = [];
-
-    for (const rawItem of items) {
-      const productId = Number(rawItem.productId);
-      const quantity = Math.floor(Number(rawItem.quantity));
-      const catalogItem = CATALOG_PRICES_USD[productId];
-
-      if (!catalogItem || !Number.isFinite(quantity) || quantity <= 0 || quantity > 10000) {
-        return res.status(400).json({ error: `Geçersiz ürün veya adet: ID ${rawItem.productId}` });
-      }
-
-      const lineTotal = Number((catalogItem.price * quantity).toFixed(2));
-      subtotal = Number((subtotal + lineTotal).toFixed(2));
-
-      verifiedItems.push({
-        productId,
-        sku: catalogItem.sku,
-        name: catalogItem.name,
-        variant: String(rawItem.variant || 'Standart'),
-        quantity,
-        unitPriceUsd: catalogItem.price,
-        lineTotalUsd: lineTotal
-      });
-    }
-
-    const vatAmount = Number((subtotal * VAT_RATE).toFixed(2));
-    const subtotalWithVat = Number((subtotal + vatAmount).toFixed(2));
-    const shippingUsd = subtotalWithVat >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
-    const grandTotalUsd = Number((subtotalWithVat + shippingUsd).toFixed(2));
-    const orderRef = `MLN-USD-${Date.now()}`;
-
-    return res.status(200).json({
-      orderRef,
-      currency: 'USD',
-      pricing: {
-        subtotalUsd: subtotal,
-        vatRate: VAT_RATE,
-        vatAmountUsd: vatAmount,
-        shippingUsd,
-        grandTotalUsd
-      },
-      items: verifiedItems,
-      paymentGatewayReady: Boolean(process.env.PAYMENT_API_KEY && process.env.PAYMENT_SECRET_KEY)
-    });
-  } catch (err) {
-    console.error('Checkout hazırlama hatası:', err);
-    return res.status(500).json({ error: 'Ödeme oturumu oluşturulurken sunucu hatası oluştu.' });
+  if (!token) {
+    return res.status(400).send('Eksik ödeme token bilgisi.');
   }
+
+  iyzipay.checkoutForm.retrieve(
+    {
+      locale: Iyzipay.LOCALE.TR,
+      token
+    },
+    (err, result) => {
+      if (err) {
+        return res.status(500).send(`Ödeme doğrulama hatası: ${err.message}`);
+      }
+      if (result.paymentStatus === 'SUCCESS') {
+        return res.redirect('/?payment=success');
+      }
+      return res.redirect('/?payment=failed');
+    }
+  );
 });
 
-app.use((req, res) => {
+app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.listen(PORT, () => {
-  console.log(`MİLAN TORNA FREZE sunucusu http://localhost:${PORT} adresinde çalışıyor.`);
+  console.log(`Sunucu ${PORT} portunda çalışıyor.`);
 });
