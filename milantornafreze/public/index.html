@@ -410,7 +410,7 @@
         </div>
     </footer>
 
-    <!-- Kapsamlı Yasal Bilgilendirme Modalı (iyzico Uyumlu Gizlilik Politikası & KVKK, Teslimat ve İade, Mesafeli Satış) -->
+    <!-- Kapsamlı Yasal Bilgilendirme Modalı -->
     <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
         <div onclick="closeLegalModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
         <div class="relative bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 z-10 flex flex-col max-h-[90vh]">
@@ -423,7 +423,6 @@
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <!-- Sekme Geçiş Çubuğu -->
             <div class="bg-slate-100 px-6 py-2.5 border-b border-slate-200 flex flex-wrap gap-2 shrink-0">
                 <button type="button" id="tabBtn-privacy" onclick="openLegalModal('privacy')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Gizlilik Politikası ve KVKK</button>
                 <button type="button" id="tabBtn-delivery" onclick="openLegalModal('delivery')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Teslimat ve İade Koşulları</button>
@@ -567,21 +566,21 @@
                 </div>
 
                 <button onclick="openCheckoutModal()" class="w-full bg-slate-900 hover:bg-orange-600 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95">
-                    <span>Siparişi Tamamla / Proforma Oluştur</span>
+                    <span>Siparişi Tamamla / Ödeme Seç</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Sipariş / Proforma Bilgi Formu Modalı -->
+    <!-- Sipariş & Canlı iyzico Ödeme Seçim Formu Modalı -->
     <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
         <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
         <div class="relative bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 z-10 max-h-[92vh] overflow-y-auto">
             <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <i data-lucide="file-check-2" class="w-5 h-5 text-orange-400"></i>
-                    <h3 class="font-bold text-base">USD Proforma & Sipariş Bilgileri</h3>
+                    <i data-lucide="credit-card" class="w-5 h-5 text-orange-400"></i>
+                    <h3 class="font-bold text-base">Sipariş & Ödeme Bilgileri (USD)</h3>
                 </div>
                 <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -610,22 +609,39 @@
                     </div>
                 </div>
 
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">E-Posta Adresi (Fatura & Dekont İçin) *</label>
+                    <input type="email" id="custEmail" required placeholder="satin-alma@firmaniz.com" class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+
                 <!-- Ödeme Seçeneği -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ödeme Seçeneği *</label>
-                    <select id="custPaymentType" onchange="toggleCheckoutIbanBox()" class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none bg-white font-medium text-slate-800">
+                    <select id="custPaymentType" onchange="toggleCheckoutIbanBox()" class="w-full border border-slate-300 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm outline-none bg-white font-semibold text-slate-800">
+                        <option value="iyzico ile Online Kart Ödemesi">iyzico ile Online Kredi / Banka Kartı (Anında Onay)</option>
                         <option value="USD Havale / EFT / SWIFT">USD Havale / EFT / SWIFT</option>
-                        <option value="iyzico ile Online Kart Ödemesi">iyzico ile Online Kredi / Banka Kartı</option>
                         <option value="Kayıtlı USD Cari Hesap">Kayıtlı USD Cari Hesap Sevkiyatı</option>
                     </select>
                 </div>
 
+                <!-- iyzico Güvenli Ödeme Bilgilendirme Kutusu -->
+                <div id="checkoutIyzicoBox" class="bg-sky-50 border border-sky-200 rounded-xl p-3.5 space-y-1.5 text-xs text-slate-700">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-[#1E64FF] flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                            iyzico Korumalı Alışveriş & 3D Secure
+                        </span>
+                        <span class="font-mono text-[10px] bg-white border border-sky-200 px-2 py-0.5 rounded font-bold text-slate-700">VISA / MC</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">Butona tıkladığınızda kart bilgilerinizi güvenle gireceğiniz <strong>iyzico ödeme ekranına</strong> yönlendirileceksiniz.</p>
+                </div>
+
                 <!-- Örnek USD IBAN Kutusu -->
-                <div id="checkoutIbanBox" class="bg-slate-900 text-slate-100 rounded-xl p-4 border border-slate-700 space-y-2.5 text-xs">
+                <div id="checkoutIbanBox" class="hidden bg-slate-900 text-slate-100 rounded-xl p-4 border border-slate-700 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                         <span class="font-bold text-orange-400 flex items-center gap-1.5">
                             <i data-lucide="landmark" class="w-4 h-4"></i>
-                            USD ($) Döviz Hesap Bilgileri (Örnek)
+                            USD ($) Döviz Hesap Bilgileri
                         </span>
                         <span class="font-mono text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">SWIFT: ISBKTRIS</span>
                     </div>
@@ -640,7 +656,6 @@
                             <span>IBAN Kopyala</span>
                         </button>
                     </div>
-                    <p class="text-[11px] text-slate-400">Açıklama kısmına sipariş sonrası üretilecek <strong class="text-slate-200">Proforma / Takip Numarasını</strong> yazmanız yeterlidir.</p>
                 </div>
 
                 <div>
@@ -660,7 +675,7 @@
 
                 <div class="pt-2 flex items-center gap-3">
                     <button type="button" onclick="closeCheckoutModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl text-sm transition-colors">Vazgeç</button>
-                    <button type="submit" class="flex-[2] bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 px-5 rounded-xl text-sm shadow-lg shadow-orange-600/20 transition-all">Siparişi Onayla & Takip No Üret</button>
+                    <button type="submit" id="checkoutSubmitBtn" class="flex-[2] bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 px-5 rounded-xl text-sm shadow-lg shadow-orange-600/20 transition-all">iyzico ile Ödemeye Geç</button>
                 </div>
             </form>
         </div>
@@ -675,7 +690,7 @@
             </div>
             <div class="space-y-1.5">
                 <span id="generatedTrackingCode" class="inline-block font-mono text-xs font-bold text-orange-700 bg-orange-100 border border-orange-200 px-3 py-1 rounded-lg">TAKİP NO: MLN-2026-0000</span>
-                <h3 class="text-xl font-extrabold text-slate-900 pt-1">Sipariş & Proforma Oluşturuldu</h3>
+                <h3 class="text-xl font-extrabold text-slate-900 pt-1">Siparişiniz Onaylandı</h3>
                 <p id="orderSuccessMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
             </div>
             <div class="bg-slate-50 rounded-xl p-4 text-left text-xs text-slate-600 space-y-2 border border-slate-200 font-mono">
@@ -684,11 +699,11 @@
                     <span id="summaryCompany" class="font-bold text-slate-900 truncate max-w-[180px]"></span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500">Proforma Tutarı:</span>
+                    <span class="text-slate-500">Sipariş Tutarı:</span>
                     <span id="summaryAmount" class="font-bold text-orange-600"></span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500">Ödeme Seçeneği:</span>
+                    <span class="text-slate-500">Ödeme Yöntemi:</span>
                     <span id="summaryPayment" class="font-bold text-slate-900"></span>
                 </div>
                 <div class="flex justify-between">
@@ -697,7 +712,7 @@
                 </div>
             </div>
 
-            <div id="successIbanBox" class="bg-slate-900 text-slate-100 rounded-xl p-4 text-left border border-slate-700 space-y-2 text-xs">
+            <div id="successIbanBox" class="hidden bg-slate-900 text-slate-100 rounded-xl p-4 text-left border border-slate-700 space-y-2 text-xs">
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-orange-400">USD ($) Havale / EFT IBAN</span>
                     <span class="font-mono text-[10px] text-slate-400">SWIFT: ISBKTRIS</span>
@@ -1056,8 +1071,37 @@
             renderCategories();
             renderProducts();
             updateCartUI();
+            checkPaymentCallbackStatus();
             lucide.createIcons();
         };
+
+        // iyzico ödeme dönüşü URL kontrolü
+        function checkPaymentCallbackStatus() {
+            const params = new URLSearchParams(window.location.search);
+            const paymentStatus = params.get('payment');
+            if (!paymentStatus) return;
+
+            if (paymentStatus === 'success') {
+                const ref = params.get('ref') || 'MLN-USD-ONAY';
+                const amount = params.get('amount') ? `$${params.get('amount')}` : '';
+                document.getElementById('generatedTrackingCode').textContent = `SİPARİŞ / İŞLEM NO: ${ref}`;
+                document.getElementById('orderSuccessMessage').textContent = `iyzico üzerinden ${amount} tutarındaki kredi/banka kartı ödemeniz başarıyla tahsil edildi. Siparişiniz sevkiyat sırasına alınmıştır.`;
+                document.getElementById('summaryCompany').textContent = 'Online Kart Müşterisi';
+                document.getElementById('summaryAmount').textContent = amount || 'Tahsil Edildi';
+                document.getElementById('summaryPayment').textContent = 'iyzico Online Kart (Onaylandı)';
+                document.getElementById('successIbanBox').classList.add('hidden');
+
+                const successModal = document.getElementById('orderSuccessModal');
+                successModal.classList.remove('hidden');
+                successModal.classList.add('flex');
+            } else if (paymentStatus === 'error') {
+                const msg = params.get('msg') || 'Kart ödemesi tamamlanamadı.';
+                showToast(`Ödeme Başarısız: ${msg}`, 'info');
+            }
+
+            // URL'yi temizle
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
 
         function formatPrice(amount) {
             return new Intl.NumberFormat('en-US', {
@@ -1381,7 +1425,7 @@
                         </div>
                         <div>
                             <h4 class="font-bold text-slate-900 text-base">Sipariş sepetiniz boş</h4>
-                            <p class="text-xs text-slate-500 mt-1 max-w-[230px] mx-auto">Katalogdan kesici takım, tutucu veya ölçüm ekipmanı ekleyerek proforma oluşturabilirsiniz.</p>
+                            <p class="text-xs text-slate-500 mt-1 max-w-[230px] mx-auto">Katalogdan kesici takım, tutucu veya ölçüm ekipmanı ekleyerek sipariş oluşturabilirsiniz.</p>
                         </div>
                         <button onclick="toggleCart(false)" class="bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors">
                             Kataloğa Göz At
@@ -1450,11 +1494,22 @@
         function toggleCheckoutIbanBox() {
             const paymentSelect = document.getElementById('custPaymentType');
             const ibanBox = document.getElementById('checkoutIbanBox');
-            if (!paymentSelect || !ibanBox) return;
-            if (paymentSelect.value === 'USD Havale / EFT / SWIFT') {
-                ibanBox.classList.remove('hidden');
-            } else {
+            const iyzicoBox = document.getElementById('checkoutIyzicoBox');
+            const submitBtn = document.getElementById('checkoutSubmitBtn');
+            if (!paymentSelect) return;
+
+            if (paymentSelect.value === 'iyzico ile Online Kart Ödemesi') {
+                iyzicoBox.classList.remove('hidden');
                 ibanBox.classList.add('hidden');
+                submitBtn.textContent = 'iyzico ile Ödemeye Geç';
+            } else if (paymentSelect.value === 'USD Havale / EFT / SWIFT') {
+                iyzicoBox.classList.add('hidden');
+                ibanBox.classList.remove('hidden');
+                submitBtn.textContent = 'Siparişi Onayla & Takip No Üret';
+            } else {
+                iyzicoBox.classList.add('hidden');
+                ibanBox.classList.add('hidden');
+                submitBtn.textContent = 'Cari Siparişi Onayla';
             }
         }
 
@@ -1466,7 +1521,7 @@
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast('Örnek USD IBAN numarası panoya kopyalandı!', 'success');
+            showToast('USD IBAN numarası panoya kopyalandı!', 'success');
         }
 
         function openCheckoutModal() {
@@ -1487,11 +1542,54 @@
             modal.classList.remove('flex');
         }
 
-        function submitOrderForm(e) {
+        async function submitOrderForm(e) {
             e.preventDefault();
             const company = document.getElementById('custCompany').value.trim();
+            const taxId = document.getElementById('custTaxId').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const email = document.getElementById('custEmail').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
             const paymentType = document.getElementById('custPaymentType').value;
             const totalAmountText = document.getElementById('checkoutModalTotal').textContent;
+            const submitBtn = document.getElementById('checkoutSubmitBtn');
+
+            // 1. iyzico ile Online Kart Ödemesi seçildiyse sunucudan iyzico Checkout Form başlat
+            if (paymentType === 'iyzico ile Online Kart Ödemesi') {
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'iyzico Ödeme Ekranına Bağlanılıyor...';
+
+                try {
+                    const response = await fetch('/api/payment/iyzico/init', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            items: cart.map(item => ({
+                                productId: item.productId,
+                                variant: item.variant,
+                                quantity: item.quantity
+                            })),
+                            customer: { company, taxId, phone, email, address }
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (!response.ok || !data.paymentPageUrl) {
+                        throw new Error(data.error || 'iyzico ödeme oturumu başlatılamadı.');
+                    }
+
+                    // Müşteriyi doğrudan iyzico'nun güvenli ödeme sayfasına yönlendir
+                    window.location.href = data.paymentPageUrl;
+                    return;
+                } catch (err) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                    showToast(err.message || 'Bağlantı hatası oluştu.', 'info');
+                    return;
+                }
+            }
+
+            // 2. Havale / EFT veya Cari Hesap seçildiyse Proforma Takip No üret
             const randomTracking = `MLN-USD-${Math.floor(1000 + Math.random() * 9000)}`;
 
             closeCheckoutModal();
@@ -1538,7 +1636,7 @@
             modal.classList.remove('flex');
         }
 
-        // iyzico Onay Süreci İçin Kapsamlı Yasal Metinler (6698 Sayılı KVKK, 6502 Sayılı Kanun & Mesafeli Sözleşmeler Yönetmeliği Uyumlu)
+        // iyzico Onay Süreci İçin Kapsamlı Yasal Metinler
         const legalDocuments = {
             privacy: {
                 title: "Gizlilik Politikası ve KVKK Aydınlatma Metni",
@@ -1558,42 +1656,20 @@
                     <div class="space-y-2">
                         <h4 class="font-bold text-slate-900 text-sm">3. İŞLENEN KİŞİSEL VERİLER</h4>
                         <ul class="list-disc pl-5 space-y-1">
-                            <li><strong>Kimlik ve Kurumsal Bilgiler:</strong> Ad, soyad, T.C. kimlik numarası (şahıs şirketleri/bireysel alıcılar için), firma unvanı, vergi dairesi ve vergi kimlik numarası.</li>
-                            <li><strong>İletişim Bilgileri:</strong> E-posta adresi, cep/sabit telefon numarası, fatura ve sevkiyat/teslimat adresi.</li>
-                            <li><strong>Finansal ve İşlem Bilgileri:</strong> Sipariş tutarı, proforma/fatura bilgileri, ödeme yöntemi tercihi ve işlem referans numaraları. <em>(Kredi kartı ve banka kartı numaraları, CVV ve son kullanma tarihi bilgileri sistemlerimizde kesinlikle kaydedilmez ve saklanmaz.)</em></li>
-                            <li><strong>İşlem Güvenliği ve Çerez Verileri:</strong> IP adresi, tarayıcı bilgisi, oturum kayıtları (log) ve site kullanım tercihleri.</li>
+                            <li><strong>Kimlik ve Kurumsal Bilgiler:</strong> Ad, soyad, T.C. kimlik numarası, firma unvanı, vergi dairesi ve vergi kimlik numarası.</li>
+                            <li><strong>İletişim Bilgileri:</strong> E-posta adresi, telefon numarası, fatura ve teslimat adresi.</li>
+                            <li><strong>Finansal ve İşlem Bilgileri:</strong> Sipariş tutarı, proforma/fatura bilgileri, ödeme yöntemi tercihi ve işlem referans numaraları. <em>(Kredi kartı ve banka kartı numaraları, CVV ve son kullanma tarihi bilgileri sistemlerimizde kesinlikle kaydedilmez.)</em></li>
                         </ul>
                     </div>
 
                     <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">4. KİŞİSEL VERİLERİN İŞLENME AMAÇLARI VE HUKUKİ SEBEPLERİ</h4>
-                        <p>Kişisel verileriniz KVKK'nın 5. ve 6. maddelerinde belirtilen <em>"bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması"</em>, <em>"veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi"</em> ve <em>"ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaatleri"</em> hukuki sebeplerine dayanarak aşağıdaki amaçlarla işlenmektedir:</p>
-                        <ul class="list-disc pl-5 space-y-1">
-                            <li>Mesafeli satış sözleşmesinin kurulması, siparişlerin alınması, hazırlanması ve lojistik/kargo firmaları aracılığıyla teslim edilmesi,</li>
-                            <li>213 sayılı Vergi Usul Kanunu ve Türk Ticaret Kanunu uyarınca e-Fatura / e-Arşiv Fatura düzenlenmesi ve yasal muhasebe kayıtlarının tutulması,</li>
-                            <li>Online kart ödemelerinin güvenli biçimde tahsil edilmesi, iade/iptal ve satış sonrası teknik destek süreçlerinin yürütülmesi,</li>
-                            <li>Bilgi güvenliği süreçlerinin yönetilmesi ve yetkisiz işlemlerin önlenmesi.</li>
-                        </ul>
+                        <h4 class="font-bold text-slate-900 text-sm">4. ÖDEME GÜVENLİĞİ (iyzico & PCI-DSS ALTYAPISI)</h4>
+                        <p>Sitemiz üzerinden gerçekleştirilen kredi kartı ve banka kartı ödemeleri, 256-bit SSL güvenlik sertifikası ile şifrelenmekte olup, BDDK lisanslı ve PCI-DSS Level 1 güvenlik sertifikasına sahip ödeme kuruluşu <strong>iyzico Ödeme Hizmetleri A.Ş.</strong> altyapısı üzerinden doğrudan banka sistemlerine iletilmektedir. Kart bilgileriniz Şirketimiz sunucularında tutulmaz.</p>
                     </div>
 
                     <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">5. ÖDEME GÜVENLİĞİ (iyzico & PCI-DSS ALTYAPISI)</h4>
-                        <p>Sitemiz üzerinden gerçekleştirilen kredi kartı ve banka kartı ödemeleri, 256-bit SSL (Secure Socket Layer) güvenlik sertifikası ile şifrelenmekte olup, BDDK lisanslı ve PCI-DSS Level 1 güvenlik sertifikasına sahip ödeme kuruluşu <strong>iyzico Ödeme Hizmetleri A.Ş.</strong> altyapısı üzerinden doğrudan banka sistemlerine iletilmektedir. Kart bilgileriniz Şirketimiz sunucularında tutulmaz, üçüncü kişilerle paylaşılmaz.</p>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">6. KİŞİSEL VERİLERİN AKTARILMASI VE SAKLAMA SÜRESİ</h4>
-                        <p>Kişisel verileriniz; sipariş teslimatının gerçekleştirilmesi amacıyla anlaşmalı kargo ve lojistik firmalarına, ödeme tahsilatı ve iade işlemleri için ödeme kuruluşuna (iyzico) ve ilgili bankalara, e-Fatura entegratörüne ve yasal zorunluluk halinde yetkili kamu kurum ve kuruluşlarına KVKK'nın 8. maddesine uygun olarak aktarılabilmektedir. Ticari ve mali kayıtlar ilgili mevzuat gereği <strong>10 yıl</strong> süreyle saklanmakta, sürenin dolmasıyla silinmekte veya anonim hale getirilmektedir.</p>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">7. ÇEREZ (COOKIE) POLİTİKASI</h4>
-                        <p>Web sitemizde alışveriş sepetinin korunması, oturum güvenliğinin sağlanması ve kullanıcı deneyiminin iyileştirilmesi amacıyla zorunlu ve işlevsel çerezler kullanılmaktadır. Tarayıcı ayarlarınız üzerinden çerez tercihlerinizi dilediğiniz zaman değiştirebilirsiniz.</p>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">8. KVKK MADDE 11 KAPSAMINDAKİ HAKLARINIZ</h4>
-                        <p>KVKK'nın 11. maddesi uyarınca Şirketimize başvurarak; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, silinmesini veya yok edilmesini talep etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı <strong>info@milantornafreze.com</strong> adresine veya şirket merkez adresimize yazılı olarak iletebilirsiniz.</p>
+                        <h4 class="font-bold text-slate-900 text-sm">5. KİŞİSEL VERİLERİN AKTARILMASI, SAKLAMA SÜRESİ VE KVKK MADDE 11 HAKLARI</h4>
+                        <p>Kişisel verileriniz yalnızca sipariş teslimatı için anlaşmalı kargo firmalarına, ödeme tahsilatı/iadesi için iyzico ve ilgili bankalara ve yasal zorunluluk halinde yetkili kamu kurumlarına aktarılır. Ticari kayıtlar mevzuat gereği 10 yıl saklanır. KVKK'nın 11. maddesi kapsamındaki bilgi edinme, düzeltme ve silme taleplerinizi <strong>info@milantornafreze.com</strong> adresine iletebilirsiniz.</p>
                     </div>
                 `
             },
@@ -1608,46 +1684,21 @@
                     </div>
 
                     <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">1. SİPARİŞ ONAYI VE SEVKİYAT (TESLİMAT) SÜRELERİ</h4>
+                        <h4 class="font-bold text-slate-900 text-sm">1. SİPARİŞ ONAYI VE TESLİMAT SÜRELERİ</h4>
                         <ul class="list-disc pl-5 space-y-1">
-                            <li>Web sitemiz üzerinden verilen ve ödemesi onaylanan (online kart ödemesi veya USD Havale/EFT onayı tamamlanan) stoktaki ürünler, hafta içi saat 15:00'e kadar verilen siparişlerde aynı iş günü, 15:00 sonrası ve hafta sonu verilen siparişlerde ise takip eden ilk iş günü kargoya/ambara teslim edilir.</li>
-                            <li>Teslimat süresi alıcının bulunduğu il/ilçeye ve seçilen lojistik firmasına bağlı olarak ortalama <strong>1 ila 3 iş günüdür</strong>. Yasal azami teslimat süresi 30 günü geçemez.</li>
-                            <li><strong>Kargo Ücreti:</strong> KDV dahil <strong>$250.00 ve üzeri</strong> siparişlerde kargo ücreti Satıcı tarafından karşılanır (Ücretsiz Kargo). $250.00 altındaki siparişlerde sabit <strong>$15.00</strong> gönderim bedeli sipariş toplamına eklenir.</li>
+                            <li>Ödemesi onaylanan stoktaki ürünler hafta içi saat 15:00'e kadar aynı iş günü, 15:00 sonrası takip eden iş günü kargoya teslim edilir. Teslimat süresi ortalama <strong>1-3 iş günüdür</strong> (yasal azami süre 30 gündür).</li>
+                            <li><strong>$250.00 ve üzeri</strong> siparişlerde kargo ücretsizdir; altındaki siparişlerde $15.00 gönderim bedeli uygulanır.</li>
                         </ul>
                     </div>
 
                     <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">2. TESLİMAT ANINDA KONTROL VE HASAR TUTANAĞI</h4>
-                        <p>Siparişiniz adresinize ulaştığında kargo paketini teslim almadan önce kargo görevlisinin yanında dış ambalajını ve içeriğini kontrol ediniz. Pakette ezilme, yırtılma, ıslanma veya eksik ürün tespit etmeniz halinde kargo görevlisine <strong>"Hasar Tespit Tutanağı"</strong> düzenleterek ürünü teslim almayınız ve durumu aynı gün <strong>info@milantornafreze.com</strong> adresine veya <strong>0 (212) 485 60 90</strong> numaralı hattımıza bildiriniz.</p>
+                        <h4 class="font-bold text-slate-900 text-sm">2. CAYMA HAKKI (14 GÜN) VE İADE ŞARTLARI</h4>
+                        <p>6502 sayılı Kanun uyarınca Alıcı, teslim tarihinden itibaren <strong>14 gün</strong> içinde gerekçe göstermeksizin cayma hakkına sahiptir. İade edilecek ürünlerin orijinal ambalajı bozulmamış, güvenlik mührü açılmamış, kullanılmamış ve faturası/aksesuarlarıyla eksiksiz gönderilmesi gerekir. Özel üretilen veya ambalajı açılarak kullanılan kesici uçlarda cayma hakkı kullanılamaz.</p>
                     </div>
 
                     <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">3. CAYMA HAKKI VE İADE ŞARTLARI (14 GÜN)</h4>
-                        <p>6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca Alıcı, ürünün kendisine veya gösterdiği adresteki kişi/kuruluşa teslim tarihinden itibaren <strong>14 (on dört) gün</strong> içerisinde hiçbir hukuki ve cezai sorumluluk üstlenmeksizin ve hiçbir gerekçe göstermeksizin malı reddederek sözleşmeden cayma hakkına sahiptir.</p>
-                        <ul class="list-disc pl-5 space-y-1">
-                            <li>İade edilecek ürünlerin <strong>orijinal kutusu/ambalajı bozulmamış</strong>, güvenlik bandı/mührü açılmamış, tezgaha/iş miline bağlanmamış, kullanılmamış, çizilmemiş ve yeniden satılabilirlik özelliğini yitirmemiş olması şarttır.</li>
-                            <li>Ürünle birlikte gönderilen tüm standart aksesuarlar (torx anahtar, cıvata, ahşap/plastik muhafaza kutusu, kalibrasyon sertifikası vb.) ve faturanın aslı/e-Arşiv çıktısı eksiksiz olarak paket içerisinde gönderilmelidir.</li>
-                            <li>Kurumsal fatura düzenlenen iadelerde, iade eden firmanın <strong>İade Faturası</strong> düzenlemesi yasal zorunluluktur.</li>
-                        </ul>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">4. CAYMA HAKKI KAPSAMI DIŞINDAKİ ÜRÜNLER</h4>
-                        <p>Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesi gereğince aşağıdaki ürünlerde cayma ve iade hakkı kullanılamaz:</p>
-                        <ul class="list-disc pl-5 space-y-1">
-                            <li>Alıcının istekleri veya özel teknik çizimi/ölçüsü doğrultusunda özel olarak üretilen veya modifiye edilen kesici takımlar ve tutucular,</li>
-                            <li>Tesliminden sonra koruyucu ambalajı, vakumu veya güvenlik etiketi açılmış olan ve kullanıldığı/talaş kaldırdığı tespit edilen karbür elmas uçlar, parmak frezeler ve matkaplar,</li>
-                            <li>Alıcı hatası veya yanlış devir/ilerleme parametresi kullanımı nedeniyle kırılan veya aşınan kesici takımlar.</li>
-                        </ul>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">5. İADE SÜRECİ, KARGO BEDELİ VE ÜCRET İADESİ</h4>
-                        <ul class="list-disc pl-5 space-y-1">
-                            <li>Cayma hakkı bildiriminizi 14 günlük süre içinde <strong>info@milantornafreze.com</strong> adresine sipariş numaranız ile iletmeniz gerekmektedir.</li>
-                            <li>Bildirimin ardından ürünü en geç <strong>10 (on) gün</strong> içinde anlaşmalı kargo firmamız aracılığıyla yukarıda belirtilen Satıcı İade Merkezi adresine göndermelisiniz. Ayıplı/hatalı gönderilen ürünlerde iade kargo ücreti Satıcı'ya aittir.</li>
-                            <li>İade edilen ürün depomuza ulaşıp teknik kontrolü tamamlandıktan sonra, cayma bildiriminin ulaştığı tarihten itibaren en geç <strong>14 (on dört) gün</strong> içerisinde ürün bedeli, Alıcı'nın satın alırken kullandığı ödeme aracına uygun olarak (iyzico üzerinden ödenen kartlara iyzico aracılığıyla kart hesabına, havale/EFT ödemelerinde gönderici banka hesabına) tek seferde iade edilir. Bankaların kart hesaplarına yansıtma süresi bankanızın iç süreçlerine bağlı olarak 1-7 iş günü sürebilir.</li>
-                        </ul>
+                        <h4 class="font-bold text-slate-900 text-sm">3. ÜCRET İADESİ SÜRECİ</h4>
+                        <p>Cayma bildiriminin <strong>info@milantornafreze.com</strong> adresine iletilmesini takiben ürün 10 gün içinde iade merkezimize gönderilmelidir. İade onaylandıktan sonra ürün bedeli en geç <strong>14 gün</strong> içinde ödeme yaptığınız karta (iyzico aracılığıyla) veya banka hesabınıza tek seferde iade edilir.</p>
                     </div>
                 `
             },
@@ -1655,29 +1706,12 @@
                 title: "Mesafeli Satış Sözleşmesi",
                 content: `
                     <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">MADDE 1 - TARAFLAR</h4>
-                        <p><strong>1.1. SATICI:</strong> MİLAN TORNA FREZE PARÇALARI SAN. VE TİC. LTD. ŞTİ. | Adres: İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul | Tel: 0 (212) 485 60 90 | E-Posta: info@milantornafreze.com</p>
-                        <p><strong>1.2. ALICI:</strong> İnternet sitesi üzerinden sipariş veren ve sipariş formunda unvan/ad-soyad, adres ve iletişim bilgilerini beyan eden gerçek veya tüzel kişi.</p>
+                        <h4 class="font-bold text-slate-900 text-sm">MADDE 1 - TARAFLAR VE KONU</h4>
+                        <p><strong>SATICI:</strong> MİLAN TORNA FREZE PARÇALARI SAN. VE TİC. LTD. ŞTİ. (İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul). İşbu Sözleşme, Alıcı'nın <strong>milantornafreze.com</strong> internet sitesinden elektronik ortamda sipariş verdiği ürünlerin satışı ve teslimine ilişkin 6502 sayılı Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümlerini düzenler.</p>
                     </div>
-
                     <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">MADDE 2 - SÖZLEŞMENİN KONUSU</h4>
-                        <p>İşbu Sözleşme'nin konusu, Alıcı'nın Satıcı'ya ait <strong>milantornafreze.com</strong> internet sitesinden elektronik ortamda siparişini yaptığı CNC torna kateterleri, karbür kesici uçlar, takım tutucular, ölçü aletleri ve yedek parçaların satışı ve teslimi ile ilgili olarak 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümleri gereğince tarafların hak ve yükümlülüklerinin saptanmasıdır.</p>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">MADDE 3 - SÖZLEŞME KONUSU ÜRÜN, FİYAT VE ÖDEME</h4>
-                        <p>Ürünlerin cinsi, türü, stok kodu, miktarı, seçilen ölçüsü ve KDV dahil satış bedeli (USD $) sipariş onay ekranında ve düzenlenen proforma/faturada belirtildiği gibidir. Ödeme; <strong>iyzico ile Öde</strong> güvenli ödeme altyapısı üzerinden kredi/banka kartı ile veya Satıcı'nın ilan ettiği USD banka hesaplarına Havale/EFT/SWIFT yoluyla gerçekleştirilir.</p>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">MADDE 4 - TESLİMAT VE CAYMA HAKKI</h4>
-                        <p>Ürünler stok durumuna göre 1-3 iş günü içinde kargoya teslim edilir. Alıcı, teslim tarihinden itibaren 14 gün içinde kullanılmamış ve ambalajı açılmamış ürünler için cayma hakkını kullanabilir. Detaylı koşullar "Teslimat ve İade Koşulları" metninde yer almaktadır.</p>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-slate-900 text-sm">MADDE 5 - YETKİLİ MERCİ</h4>
-                        <p>İşbu Sözleşme'den doğabilecek uyuşmazlıklarda Ticaret Bakanlığı'nca ilan edilen değere kadar Tüketici Hakem Heyetleri, üzerindeki tutarlarda ise İstanbul (Bakırköy) Tüketici ve Ticaret Mahkemeleri yetkilidir.</p>
+                        <h4 class="font-bold text-slate-900 text-sm">MADDE 2 - ÖDEME, TESLİMAT VE CAYMA HAKKI</h4>
+                        <p>Ödemeler <strong>iyzico ile Öde</strong> güvenli altyapısı üzerinden kartla veya USD banka hesaplarına Havale/EFT/SWIFT ile yapılır. Ürünler 1-3 iş günü içinde kargolanır; teslimattan itibaren 14 gün içinde kullanılmamış ürünlerde cayma hakkı geçerlidir. Uyuşmazlıklarda İstanbul (Bakırköy) Tüketici Hakem Heyetleri ve Mahkemeleri yetkilidir.</p>
                     </div>
                 `
             }
