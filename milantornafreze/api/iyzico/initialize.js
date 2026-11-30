@@ -38,6 +38,12 @@ function resolveIyzipayHost(rawEnvValue) {
   }
 }
 
+function maskKey(val) {
+  const s = String(val || '');
+  if (s.length <= 8) return `len:${s.length}`;
+  return `${s.slice(0, 4)}...${s.slice(-4)} (len:${s.length})`;
+}
+
 function normalizeBasketItems(items, fallbackPrice) {
   if (!Array.isArray(items) || items.length === 0) {
     return [
@@ -220,6 +226,13 @@ module.exports = async (req, res) => {
 
     if (jsonData && jsonData.status === 'failure') {
       jsonData.sentCallbackUrl = callbackUrl;
+      jsonData.debug = {
+        host: cleanHost,
+        apiKeyCheck: maskKey(apiKey),
+        secretKeyCheck: maskKey(secretKey),
+        hasApiKeyEnv: Boolean(process.env.IYZICO_API_KEY),
+        hasSecretKeyEnv: Boolean(process.env.IYZICO_SECRET_KEY)
+      };
     }
 
     return res.status(apiRes.statusCode >= 200 && apiRes.statusCode < 300 ? 200 : 400).json(jsonData);
