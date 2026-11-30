@@ -10,8 +10,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const iyzipay = new Iyzipay({
-  apiKey: process.env.IYZICO_API_KEY,uyk1bvieswQr2g5nPSzLsPV8isS5mEDs
-  secretKey: process.env.IYZICO_SECRET_KEY,xC1WB3EcQFgWAyDqXo7KMlN694chlpZ5
+  apiKey: process.env.IYZICO_API_KEY,'uyk1bvieswQr2g5nPSzLsPV8isS5mEDs'
+  secretKey: process.env.IYZICO_SECRET_KEY,'xC1WB3EcQFgWAyDqXo7KMlN694chlpZ5'
   uri: process.env.IYZICO_BASE_URL || 'https://api.iyzipay.com'
 });
 
