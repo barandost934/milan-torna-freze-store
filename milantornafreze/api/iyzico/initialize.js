@@ -1,7 +1,10 @@
 const crypto = require('crypto');
 
-function buildAuthorization(apiKey, secretKey, baseUrl, bodyString) {
-  const randomKey = `${Date.now()}${Math.floor(Math.random() * 1000000)}`;
+function generateRandomKey() {
+  return `${Date.now()}${Math.floor(100000 + Math.random() * 900000)}`;
+}
+
+function buildAuthorization(apiKey, secretKey, baseUrl, bodyString, randomKey) {
   const parsed = new URL(baseUrl);
   const basePath = parsed.pathname && parsed.pathname !== '/' ? parsed.pathname.replace(/\/+$/, '') : '';
   const uriPath = `${basePath}/payment/iyzipos/checkoutform/initialize/auth/ecom`;
@@ -14,6 +17,30 @@ function buildAuthorization(apiKey, secretKey, baseUrl, bodyString) {
   return `IYZWSv2 ${Buffer.from(authString).toString('base64')}`;
 }
 
+function normalizeBasketItems(items, fallbackPrice) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return [
+      {
+        id: 'CNC-PARCA-01',
+        name: 'CNC Torna & Freze Kesici Takım Parçası',
+        category1: 'Talaşlı İmalat',
+        category2: 'CNC Takım & Parçalar',
+        itemType: 'PHYSICAL',
+        price: fallbackPrice
+      }
+    ];
+  }
+
+  return items.map((item, idx) => ({
+    id: String(item.id || `CNC-PARCA-0${idx + 1}`),
+    name: String(item.name || 'CNC Torna & Freze Kesici Takım Parçası'),
+    category1: String(item.category1 || 'Talaşlı İmalat'),
+    category2: String(item.category2 || 'CNC Takım & Parçalar'),
+    itemType: String(item.itemType || 'PHYSICAL'),
+    price: String(item.price || fallbackPrice)
+  }));
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
@@ -24,9 +51,19 @@ module.exports = async (req, res) => {
     });
   }
 
-  const apiKey = (process.env.IYZICO_API_KEY || '').trim();
-  const secretKey = (process.env.IYZICO_SECRET_KEY || '').trim();
-  const baseUrl = (process.env.IYZICO_BASE_URL || 'https://api.iyzipay.com').trim().replace(/\/+$/, '');
+  const apiKey = (
+    process.env.IYZICO_API_KEY || 'uyk1bvieswQr2g5nPSzLsPV8isS5mEDs'
+  ).trim();
+  const secretKey = (
+    process.env.IYZICO_SECRET_KEY || 'xC1WB3EcQFgWAyDqXo7KMlN694chlpZ5'
+  ).trim();
+  const baseUrl = (
+    process.env.IYZICO_BASE_URL ||
+    process.env.IYZICO_URI ||
+    'https://api.iyzipay.com'
+  )
+    .trim()
+    .replace(/\/+$/, '');
 
   if (!apiKey || !secretKey) {
     return res.status(500).json({
@@ -101,23 +138,12 @@ module.exports = async (req, res) => {
         ),
         zipCode: String(parsedBody.billingAddress?.zipCode || '34490')
       },
-      basketItems:
-        Array.isArray(parsedBody.basketItems) && parsedBody.basketItems.length > 0
-          ? parsedBody.basketItems
-          : [
-              {
-                id: 'CNC-PARCA-01',
-                name: 'CNC Torna & Freze Kesici Takım Parçası',
-                category1: 'Talaşlı İmalat',
-                category2: 'CNC Takım & Parçalar',
-                itemType: 'PHYSICAL',
-                price: paidPrice
-              }
-            ]
+      basketItems: normalizeBasketItems(parsedBody.basketItems, paidPrice)
     };
 
+    const randomKey = generateRandomKey();
     const bodyString = JSON.stringify(requestPayload);
-    const authorization = buildAuthorization(apiKey, secretKey, baseUrl, bodyString);
+    const authorization = buildAuthorization(apiKey, secretKey, baseUrl, bodyString, randomKey);
 
     const response = await fetch(
       `${baseUrl}/payment/iyzipos/checkoutform/initialize/auth/ecom`,
@@ -126,7 +152,7 @@ module.exports = async (req, res) => {
         headers: {
           'Content-Type': 'application/json',
           Authorization: authorization,
-          'x-iyzi-rnd': `${Date.now()}${Math.floor(Math.random() * 1000000)}`
+          'x-iyzi-rnd': randomKey
         },
         body: bodyString
       }
