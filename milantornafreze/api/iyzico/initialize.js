@@ -84,9 +84,7 @@ module.exports = async (req, res) => {
     const price = String(parsedBody.price || '100.00');
     const paidPrice = String(parsedBody.paidPrice || price);
     const basketId = String(parsedBody.basketId || `MTF-${Date.now()}`);
-    const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
-    const fallbackHost = host || 'milan-torna-freze-store.vercel.app';
-    const callbackUrl = `https://${fallbackHost}/api/iyzico/callback`;
+    const callbackUrl = 'https://milan-torna-freze-store.vercel.app/api/iyzico/callback';
 
     const requestPayload = {
       locale: 'tr',
@@ -170,11 +168,12 @@ module.exports = async (req, res) => {
       };
     }
 
+    if (jsonData && jsonData.status === 'failure') {
+      jsonData.sentCallbackUrl = callbackUrl;
+    }
+
     return res.status(response.ok ? 200 : 400).json(jsonData);
   } catch (err) {
     return res.status(500).json({
       status: 'failure',
-      errorMessage: err && err.message ? err.message : 'Sunucu fonksiyon hatası.'
-    });
-  }
-};
+      errorMessage: err && err.message
