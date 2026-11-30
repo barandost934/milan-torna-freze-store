@@ -13,11 +13,7 @@ function buildAuthorization(apiKey, secretKey, uriPath, bodyString, randomKey) {
     .digest('hex');
 
   const authString = `apiKey:${apiKey}&randomKey:${randomKey}&signature:${signature}`;
-  return {
-    authorization: `IYZWSv2 ${Buffer.from(authString, 'utf8').toString('base64')}`,
-    signPreview: `${payloadToSign.slice(0, 36)}...${payloadToSign.slice(-24)}`,
-    signLength: payloadToSign.length
-  };
+  return `IYZWSv2 ${Buffer.from(authString, 'utf8').toString('base64')}`;
 }
 
 function resolveIyzipayHost(rawEnvValue) {
@@ -41,12 +37,6 @@ function resolveIyzipayHost(rawEnvValue) {
       .trim();
     return hostOnly || 'api.iyzipay.com';
   }
-}
-
-function maskKey(val) {
-  const s = String(val || '');
-  if (s.length <= 8) return `len:${s.length}`;
-  return `${s.slice(0, 4)}...${s.slice(-4)} (len:${s.length})`;
 }
 
 function normalizeBasketItems(items, fallbackPrice) {
@@ -205,13 +195,7 @@ module.exports = async (req, res) => {
 
     const randomKey = generateRandomKey();
     const bodyString = JSON.stringify(requestPayload);
-    const { authorization, signPreview, signLength } = buildAuthorization(
-      apiKey,
-      secretKey,
-      uriPath,
-      bodyString,
-      randomKey
-    );
+    const authorization = buildAuthorization(apiKey, secretKey, uriPath, bodyString, randomKey);
 
     const apiRes = await postJson(
       cleanHost,
@@ -232,18 +216,6 @@ module.exports = async (req, res) => {
         status: 'failure',
         errorMessage: 'iyzico servisinden geçersiz yanıt formatı alındı.',
         rawResponse: apiRes.body.slice(0, 300)
-      };
-    }
-
-    if (jsonData && jsonData.status === 'failure') {
-      jsonData.sentCallbackUrl = callbackUrl;
-      jsonData.debug = {
-        host: cleanHost,
-        uriPath,
-        apiKeyCheck: maskKey(apiKey),
-        secretKeyCheck: maskKey(secretKey),
-        signLength,
-        signPreview
       };
     }
 
