@@ -2,10 +2,17 @@ const crypto = require('crypto');
 const https = require('https');
 
 function generateRandomKey() {
-  return `${Date.now()}${Math.floor(100000 + Math.random() * 900000)}`; }  function buildAuthorization(apiKey, secretKey, uriPath, bodyString, randomKey) { const signature = crypto .createHmac('sha256', secretKey) .update(`${randomKey}${uriPath}${bodyString}`)
+  return `${Date.now()}${Math.floor(100000 + Math.random() * 900000)}`;
+}
+
+function buildAuthorization(apiKey, secretKey, uriPath, bodyString, randomKey) {
+  const signature = crypto
+    .createHmac('sha256', secretKey)
+    .update(`${randomKey}${uriPath}${bodyString}`)
     .digest('base64');
 
-  const authString = `apiKey:${apiKey}&randomKey:${randomKey}&signature:${signature}`; return `IYZWSv2 ${Buffer.from(authString).toString('base64')}`;
+  const authString = `apiKey:${apiKey}&randomKey:${randomKey}&signature:${signature}`;
+  return `IYZWSv2 ${Buffer.from(authString).toString('base64')}`;
 }
 
 function resolveIyzipayHost(rawEnvValue) {
@@ -134,7 +141,7 @@ module.exports = async (req, res) => {
       conversationId: `CONV-${Date.now()}`,
       price,
       paidPrice,
-      currency: 'TRY',
+      currency: 'USD',
       basketId,
       paymentGroup: 'PRODUCT',
       callbackUrl,
@@ -144,4 +151,95 @@ module.exports = async (req, res) => {
         name: String((parsedBody.buyer && parsedBody.buyer.name) || 'Müşteri'),
         surname: String((parsedBody.buyer && parsedBody.buyer.surname) || 'Kurumsal'),
         gsmNumber: String((parsedBody.buyer && parsedBody.buyer.gsmNumber) || '+905324108590'),
-        email: String((parsedBody.buyer && parsedBody.buyer.
+        email: String((parsedBody.buyer && parsedBody.buyer.email) || 'siparis@milantornafreze.com'),
+        identityNumber: String((parsedBody.buyer && parsedBody.buyer.identityNumber) || '11111111111'),
+        lastLoginDate: '2026-11-30 01:50:00',
+        registrationDate: '2026-11-01 10:00:00',
+        registrationAddress: String(
+          (parsedBody.buyer && parsedBody.buyer.registrationAddress) ||
+            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
+        ),
+        ip: String(
+          (req.headers && (req.headers['x-forwarded-for'] || req.headers['x-real-ip'])) ||
+            '85.105.0.1'
+        )
+          .split(',')[0]
+          .trim(),
+        city: String((parsedBody.buyer && parsedBody.buyer.city) || 'Istanbul'),
+        country: String((parsedBody.buyer && parsedBody.buyer.country) || 'Turkey'),
+        zipCode: String((parsedBody.buyer && parsedBody.buyer.zipCode) || '34490')
+      },
+      shippingAddress: {
+        contactName: String(
+          (parsedBody.shippingAddress && parsedBody.shippingAddress.contactName) ||
+            'MİLAN TORNA FREZE PARÇALARI'
+        ),
+        city: String((parsedBody.shippingAddress && parsedBody.shippingAddress.city) || 'Istanbul'),
+        country: String((parsedBody.shippingAddress && parsedBody.shippingAddress.country) || 'Turkey'),
+        address: String(
+          (parsedBody.shippingAddress && parsedBody.shippingAddress.address) ||
+            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
+        ),
+        zipCode: String((parsedBody.shippingAddress && parsedBody.shippingAddress.zipCode) || '34490')
+      },
+      billingAddress: {
+        contactName: String(
+          (parsedBody.billingAddress && parsedBody.billingAddress.contactName) ||
+            'MİLAN TORNA FREZE PARÇALARI'
+        ),
+        city: String((parsedBody.billingAddress && parsedBody.billingAddress.city) || 'Istanbul'),
+        country: String((parsedBody.billingAddress && parsedBody.billingAddress.country) || 'Turkey'),
+        address: String(
+          (parsedBody.billingAddress && parsedBody.billingAddress.address) ||
+            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
+        ),
+        zipCode: String((parsedBody.billingAddress && parsedBody.billingAddress.zipCode) || '34490')
+      },
+      basketItems: normalizeBasketItems(parsedBody.basketItems, paidPrice)
+    };
+
+    const randomKey = generateRandomKey();
+    const bodyString = JSON.stringify(requestPayload);
+    const authorization = buildAuthorization(apiKey, secretKey, uriPath, bodyString, randomKey);
+
+    const apiRes = await postJson(
+      cleanHost,
+      uriPath,
+      {
+        'Content-Type': 'application/json',
+        Authorization: authorization,
+        'x-iyzi-rnd': randomKey
+      },
+      bodyString
+    );
+
+    let jsonData;
+    try {
+      jsonData = JSON.parse(apiRes.body);
+    } catch (_) {
+      jsonData = {
+        status: 'failure',
+        errorMessage: 'iyzico servisinden geçersiz yanıt formatı alındı.',
+        rawResponse: apiRes.body.slice(0, 300)
+      };
+    }
+
+    if (jsonData && jsonData.status === 'failure') {
+      jsonData.sentCallbackUrl = callbackUrl;
+      jsonData.debug = {
+        host: cleanHost,
+        apiKeyCheck: maskKey(apiKey),
+        secretKeyCheck: maskKey(secretKey),
+        hasApiKeyEnv: Boolean(process.env.IYZICO_API_KEY),
+        hasSecretKeyEnv: Boolean(process.env.IYZICO_SECRET_KEY)
+      };
+    }
+
+    return res.status(apiRes.statusCode >= 200 && apiRes.statusCode < 300 ? 200 : 400).json(jsonData);
+  } catch (err) {
+    return res.status(500).json({
+      status: 'failure',
+      errorMessage: err && err.message ? err.message : 'Sunucu fonksiyon hatası.'
+    });
+  }
+};
