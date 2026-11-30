@@ -15,6 +15,29 @@ function buildAuthorization(apiKey, secretKey, uriPath, bodyString, randomKey) {
   return `IYZWSv2 ${Buffer.from(authString).toString('base64')}`;
 }
 
+function resolveIyzipayHost(rawEnvValue) {
+  const cleaned = String(rawEnvValue || '')
+    .replace(/[\[\]"'`]/g, '')
+    .trim();
+
+  if (!cleaned) {
+    return 'api.iyzipay.com';
+  }
+
+  try {
+    const withProtocol = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+    const parsed = new URL(withProtocol);
+    return parsed.hostname || 'api.iyzipay.com';
+  } catch (_) {
+    const hostOnly = cleaned
+      .replace(/^https?:\/\//i, '')
+      .split('/')[0]
+      .split(':')[0]
+      .trim();
+    return hostOnly || 'api.iyzipay.com';
+  }
+}
+
 function normalizeBasketItems(items, fallbackPrice) {
   if (!Array.isArray(items) || items.length === 0) {
     return [
@@ -89,18 +112,9 @@ module.exports = async (req, res) => {
     const secretKey = String(
       process.env.IYZICO_SECRET_KEY || 'xC1WB3EcQFgWAyDqXo7KMlN694chlpZ5'
     ).trim();
-    const rawBaseUrl = String(
-      process.env.IYZICO_BASE_URL ||
-        process.env.IYZICO_URI ||
-        'https://api.iyzipay.com'
-    )
-      .trim()
-      .replace(/\/+$/, '');
-
-    const cleanHost = rawBaseUrl
-      .replace(/^https?:\/\//i, '')
-      .split('/')[0]
-      .trim() || 'api.iyzipay.com';
+    const cleanHost = resolveIyzipayHost(
+      process.env.IYZICO_BASE_URL || process.env.IYZICO_URI || 'https://api.iyzipay.com'
+    );
 
     let parsedBody = req.body;
     if (typeof parsedBody === 'string') {
