@@ -9,12 +9,12 @@ function buildAuthorization(apiKey, secretKey, uriPath, bodyString, randomKey) {
   const payloadToSign = `${randomKey}${uriPath}${bodyString}`;
   const signature = crypto
     .createHmac('sha256', secretKey)
-    .update(payloadToSign)
-    .digest('base64');
+    .update(payloadToSign, 'utf8')
+    .digest('hex');
 
   const authString = `apiKey:${apiKey}&randomKey:${randomKey}&signature:${signature}`;
   return {
-    authorization: `IYZWSv2 ${Buffer.from(authString).toString('base64')}`,
+    authorization: `IYZWSv2 ${Buffer.from(authString, 'utf8').toString('base64')}`,
     signPreview: `${payloadToSign.slice(0, 36)}...${payloadToSign.slice(-24)}`,
     signLength: payloadToSign.length
   };
@@ -55,8 +55,8 @@ function normalizeBasketItems(items, fallbackPrice) {
       {
         id: 'CNC-PARCA-01',
         name: 'CNC Torna & Freze Kesici Takım Parçası',
-        category1: 'Talasli Imalat',
-        category2: 'CNC Takim & Parcalar',
+        category1: 'Talaşlı İmalat',
+        category2: 'CNC Takım & Parçalar',
         itemType: 'PHYSICAL',
         price: fallbackPrice
       }
@@ -66,8 +66,8 @@ function normalizeBasketItems(items, fallbackPrice) {
   return items.map((item, idx) => ({
     id: String(item.id || `CNC-PARCA-0${idx + 1}`),
     name: String(item.name || 'CNC Torna & Freze Kesici Takım Parçası'),
-    category1: String(item.category1 || 'Talasli Imalat'),
-    category2: String(item.category2 || 'CNC Takim & Parcalar'),
+    category1: String(item.category1 || 'Talaşlı İmalat'),
+    category2: String(item.category2 || 'CNC Takım & Parçalar'),
     itemType: String(item.itemType || 'PHYSICAL'),
     price: String(item.price || fallbackPrice)
   }));
@@ -153,7 +153,7 @@ module.exports = async (req, res) => {
       enabledInstallments: [1, 2, 3, 6, 9, 12],
       buyer: {
         id: String((parsedBody.buyer && parsedBody.buyer.id) || 'BY-MTF-001'),
-        name: String((parsedBody.buyer && parsedBody.buyer.name) || 'Musteri'),
+        name: String((parsedBody.buyer && parsedBody.buyer.name) || 'Müşteri'),
         surname: String((parsedBody.buyer && parsedBody.buyer.surname) || 'Kurumsal'),
         gsmNumber: String((parsedBody.buyer && parsedBody.buyer.gsmNumber) || '+905324108590'),
         email: String((parsedBody.buyer && parsedBody.buyer.email) || 'siparis@milantornafreze.com'),
@@ -162,7 +162,7 @@ module.exports = async (req, res) => {
         registrationDate: '2026-11-01 10:00:00',
         registrationAddress: String(
           (parsedBody.buyer && parsedBody.buyer.registrationAddress) ||
-            'Ikitelli OSB Metal Is Sanayi Sitesi, 14. Blok No: 42 Basaksehir / Istanbul'
+            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
         ),
         ip: String(
           (req.headers && (req.headers['x-forwarded-for'] || req.headers['x-real-ip'])) ||
@@ -177,26 +177,26 @@ module.exports = async (req, res) => {
       shippingAddress: {
         contactName: String(
           (parsedBody.shippingAddress && parsedBody.shippingAddress.contactName) ||
-            'MILAN TORNA FREZE PARCALARI'
+            'MİLAN TORNA FREZE PARÇALARI'
         ),
         city: String((parsedBody.shippingAddress && parsedBody.shippingAddress.city) || 'Istanbul'),
         country: String((parsedBody.shippingAddress && parsedBody.shippingAddress.country) || 'Turkey'),
         address: String(
           (parsedBody.shippingAddress && parsedBody.shippingAddress.address) ||
-            'Ikitelli OSB Metal Is Sanayi Sitesi, 14. Blok No: 42 Basaksehir / Istanbul'
+            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
         ),
         zipCode: String((parsedBody.shippingAddress && parsedBody.shippingAddress.zipCode) || '34490')
       },
       billingAddress: {
         contactName: String(
           (parsedBody.billingAddress && parsedBody.billingAddress.contactName) ||
-            'MILAN TORNA FREZE PARCALARI'
+            'MİLAN TORNA FREZE PARÇALARI'
         ),
         city: String((parsedBody.billingAddress && parsedBody.billingAddress.city) || 'Istanbul'),
         country: String((parsedBody.billingAddress && parsedBody.billingAddress.country) || 'Turkey'),
         address: String(
           (parsedBody.billingAddress && parsedBody.billingAddress.address) ||
-            'Ikitelli OSB Metal Is Sanayi Sitesi, 14. Blok No: 42 Basaksehir / Istanbul'
+            'İkitelli OSB Metal İş Sanayi Sitesi, 14. Blok No: 42 Başakşehir / İstanbul'
         ),
         zipCode: String((parsedBody.billingAddress && parsedBody.billingAddress.zipCode) || '34490')
       },
