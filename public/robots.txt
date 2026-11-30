@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://milan-torna-freze-store.vercel.app/sitemap.xml
