@@ -86,7 +86,13 @@ module.exports = async (req, res) => {
     const basketId = String(parsedBody.basketId || `MTF-${Date.now()}`);
     const protocol = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
     const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
-    const callbackUrl = parsedBody.callbackUrl || `${protocol}://${host}/api/iyzico/callback`;
+    const fallbackHost = host || 'milan-torna-freze-store.vercel.app';
+const rawCallbackUrl =
+  typeof parsedBody.callbackUrl === 'string' ? parsedBody.callbackUrl.trim() : '';
+const callbackUrl =
+  rawCallbackUrl.startsWith('https://') || rawCallbackUrl.startsWith('http://')
+    ? rawCallbackUrl
+    : `https://${fallbackHost}/api/iyzico/callback`;
 
     const requestPayload = {
       locale: 'tr',
