@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="is-web" data-app-version="4.19.1">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, maximum-scale=1, viewport-fit=cover"/>
+
+    <meta name="Robots" content="index, follow" />
+
+    <meta name="google" content="notranslate" />
+
+    
+        
+            <link rel="stylesheet" type="text/css" href="/custom.css?v=2026-11-16" id="app-custom-css" />
+        
+    
+        
+            <link rel="shortcut icon" href="/favicon.ico?v=e58898bf" />
+        
+    
+        
+            <link rel="manifest" href="/manifest.json" />
+        
+    
+        
+            <meta name="author" data-rh="true" content="Meritbet" />
+        
+    
+        
+            <meta name="language" data-rh="true" content="Türkçe" />
+        
+    
+        
+            <meta property="og:type" data-rh="true" content="website" />
+        
+    
+        
+            <meta property="og:image" data-rh="true" content="https://cms.betconstruct.com/storage/medias/meritbet30/seo_1013_c448b38a50dc3771cde3eb288e41aaae.png" />
+        
+    
+        
+            <meta property="og:image:secure_url" data-rh="true" content="https://cms.betconstruct.com/storage/medias/meritbet30/seo_1013_c448b38a50dc3771cde3eb288e41aaae.png" />
+        
+    
+        
+            <meta name="twitter:image" data-rh="true" content="https://cms.betconstruct.com/storage/medias/meritbet30/seo_1013_c448b38a50dc3771cde3eb288e41aaae.png" />
+        
+    
+        
+            <meta property="og:site_name" data-rh="true" content="Meritbet" />
+        
+    
+        
+            <meta name="twitter:site" data-rh="true" content="@meritbet219com" />
+        
+    
+        
+            <meta name="description" content="MeritBet'te 2025 casino deneyimini online yaşa!
+MeritBet'e gir.link/merit  üzerinden her zaman giriş yapabilirsiniz.
+En sevilen Bell Link EGT oyunları MeritBet'te" data-rh="true" />
+        
+    
+        
+            <meta property="og:description" content="MeritBet'te 2025 casino deneyimini online yaşa!
+MeritBet'e gir.link/merit  üzerinden her zaman giriş yapabilirsiniz.
+En sevilen Bell Link EGT oyunları MeritBet'te" data-rh="true" />
+        
+    
+        
+            <meta name="twitter:description" content="MeritBet'te 2025 casino deneyimini online yaşa!
+MeritBet'e gir.link/merit  üzerinden her zaman giriş yapabilirsiniz.
+En sevilen Bell Link EGT oyunları MeritBet'te" data-rh="true" />
+        
+    
+        
+            <meta name="twitter:card" data-rh="true" content="@meritbetgir" />
+        
+    
+        
+            <meta property="og:title" content="MeritBet | gir.link/merit | MeritBet Resmi" data-rh="true" />
+        
+    
+        
+            <meta name="twitter:title" content="MeritBet | gir.link/merit | MeritBet Resmi" data-rh="true" />
+        
+    
+
+    <title>MeritBet | gir.link/merit | MeritBet Resmi</title>
+  <script type="module" crossorigin src="/assets/js/index.OYaeCgdY.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/js/rolldown-runtime.C_s2cVnS.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/react.BugR2OfL.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/react-dom.BRxxYUcS.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/prop-types.I1Su-nrY.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/react-router.Dg46PIjP.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/lodash.DYCcQ078.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/runtimeConstants.-bQkRVNX.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/configs.B0E-leC_.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/fp.D8cYj-HV.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/utils.DR9OXiYY.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useIsMounted.D9zZUWzd.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/jsx-runtime.BILGQtzW.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/CMSIconSVG.c4bgBOHH.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/DOM.BryaPxbE.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/EventDispatcher.BojBtnMW.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/RootEventDispatcher.BgjSUou8.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/tracking.C2F0iNKu.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/skinning.ZG95XnCY.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/usePreferences.D8puYO6u.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useTranslationTool.DvGF_dU2.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/cms.CQqSfMFr.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/buttons.BHns81Bd.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/translationKeys.CooJVYbk.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/dayjs.min.mmy6O1ko.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/utils.C4XvGOjy.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useHideOnOutsideClick.D3rpHDXs.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useToggle.CHMAlWPY.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/uiKit.DAAb0cla.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/react-router-dom.Bo1tZwO_.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/react-fast-compare.Z-fmItUr.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/browser.D1SmitO1.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/lazyLoadComponent.BoRGJgXG.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/paths.-lYCNaEq.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/authData.BQTxSNpk.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/authentication.BG4irkrO.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Swarm.CfAxvmk9.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/tracking.Jt3YBP28.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/storageKeys.9zXPDMU2.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Loader.CI2w1fPg.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/preload-helper.Czpn1I53.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/loaders.DuO9eYVZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/HarmonyJackpotWidgetLoader.CZEOWd9Q.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/sportsBook.CD0VP-yA.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/queryKeys.Bw4FOcuY.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/route.cV59ASMt.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Label.lI-9-m6X.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/PowerBankLeaderboardLoader.DQzi1zTr.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useDebounce.c27NW24j.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useSmartHistory.CZW0zZdd.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/HorizontalNavigationListContainerLoader.ByHmAja0.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/componentSettings.DI0bxyea.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useCountdown.u7ul3mL8.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/FormattedCurrencySymbol.2QXAkJMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/react-toastify.esm.CXfgmLVj.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/FormattedDatetime.wVH7CmJA.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useBetBuilderGrouping.B-SMt01y.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/contentManagerDispatcher.C2F0iNKu.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/LiveChatDispatcher.C2F0iNKu.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/liveChat.BUY-FTnv.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/BetslipBookingBetPrintInfoWidgetLoader.Dig5vFlg.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useQuery.DpcDUrAR.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useUserData.BXrPztAA.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useScrollToTop.CG6_D143.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/walletConnect.DevNxSZM.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useIntersectionObserver.BD_D3g46.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/DynamicallyStructuredPageRow.CRsEw6SM.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/NotFound.IYnjCiA2.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/usePaymentList.CwIRIxgT.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/usePersonalizationProvider.BER_o-MG.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/lossAndSessionLimitUpdateDuringBet.CFJp2Ctm.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useCheckBetStatus.DIE2NCbg.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useKYC.BPtKNmtU.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/BetslipProvider.CjeCWfSn.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/TaxRules.ChzCbPRq.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useSportsbookData.CsyOlaW_.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/betBuilder.Cred0mpe.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/possibleWinHelpers.ErU5kBDI.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/luckyBoost.iD3gWDPR.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/betHistory.D-Vbznyk.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/cashout.CBA_e6Ox.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useCashoutValues.OTuWeXJP.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useBetHistory.FmVZi-Xt.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useUserProfileNotificationsCount.CfdMi0n5.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useBoostedOddsProvider.FgTMpzWh.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useOddsConverter.CCNq30in.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/BetslipMessagingProvider.CjEnAOMK.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/countryCodes.pFI-oxFT.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useGetFormConfig.jET-Dety.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/CMSCasino.BefPEFeE.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useLoyaltyProgram.feV4ms_i.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Button.C57Qb_nq.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/uiKit.Dpbc_k81.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useHelpPageContent.sEYSUfhC.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/HelpContent.CE2WTlR_.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useForm.DGQEVjd_.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/InputTypeRadio.CKFiENqF.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useBetslip.DvZgEZjD.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useProductBalanceFormatted.BXqImu_e.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/jetApi.LhknU0od.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/tournaments.DKJXW8Bx.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/BasePopup.BD2HAEMB.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Caption.Cj8eUyD2.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Badge.DnElxTQb.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/warning.YpdIoKou.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/react-input-mask.C2Po15j-.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/TextField.CzyPYd8b.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useSocialNavigate.BP6CV1Ki.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/flagClasses.3YW0C40u.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Flag.BTR5MiPh.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/HorizontalNavigationListContainer.DUSdysd8.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/ExpandableContent.DCqfzzaF.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/powerBank.Kj8Uw_va.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/openSelfExclusionLockedScreen.BjbPDZje.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/usePossibleWinData.DFfmsc9h.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useBetBuilder.DihcCTYf.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Title.DBJzPppt.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useOpenCasinoGame.BXVCU8mK.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/popup.C7B9Hyd2.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useGamesCount.BI-R5fad.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useEventViewFilters.Bzm44K_7.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/dist.BKcSOVAo.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/CasinoGamesLoader.DYnlIB51.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/badges.VjsGZZJN.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/CasinoModernImageGenerator.D6IG0JuS.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useIsHovered.C9MmUi7M.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useCasinoGameLiveRtp.CaKf7hJp.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/emptyWinner.DbOXlO3K.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/Tooltip.B6ca8gxR.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/CasinoLiveRTPTooltip.-1l7P90j.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/CasinoGameDownloadButton.HhT-uoMz.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/socialShare.CRPQh9cr.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/useCopyToClipboard.CNFyRdeL.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/FavoriteIcon.BriFKMZT.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/RunningLine.Do4LKGOr.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/CasinoGame.DQIakVxL.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/CasinoEmptyItem.S0jkid5A.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/streamerDeviceUtils.CnAEoHZt.js">
+  <link rel="stylesheet" crossorigin href="/assets/css/CMSIconSVG.CAuwmGHf.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/buttons._g1_fnBh.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/uiKit.DXVE3W_M.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/HorizontalNavigationList__platform.DMLiM1Dt.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/Loader.3mmQAxOw.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/loaders.D7pMRCkB.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/Label.eExxF2Ix.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/PowerBankLeaderboardLoader.D-Zrrnyg.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/ContentsLoaders.DyMQPymM.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/HorizontalNavigationListContainerLoader.BjOW9lfH.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/useCountdown.BR8-_dTS.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/BetslipBookingBetPrintInfoWidgetLoader.B51JPqFZ.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/useUserData.pCYy1NKh.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/DynamicallyStructuredPageRow.XWNHAhPb.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/Button.2vCGX24W.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/HelpContent.C0tmtE01.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/InputTypeRadio.B4MmLuLT.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/BasePopup.7YGESzsO.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/Caption.Bhnt_Lr0.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/Badge.BePOj-2R.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/TextField.To6bwXpg.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/Flag.BATFdvrR.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/HorizontalNavigationListContainer.oDzDp6V2.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/ExpandableContent.T4VAhpOs.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/Title.CZrtOyZA.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/useOpenCasinoGame.Dt3vwDUH.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/CasinoGamesLoader.DXYDgyRw.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/emptyWinner.DVMKH11A.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/CasinoLiveRTPTooltip.CVWnROCS.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/RunningLine.Bv3udXL9.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/CasinoGame.CDfS183f.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/CasinoEmptyItem.BOYb_QLT.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/index.CrsFH6qb.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/Header__platform.CyeCVQ4J.css">
+</head>
+<body>
+
+<noscript>You need to enable JavaScript to run this app.</noscript>
+
+<div id="root" class="layout-bc"></div>
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3f08bb78d30c4e3db2ad6e37a95d29ee","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
